@@ -253,6 +253,14 @@
     html.dark .etl-step-3{background:#0369a1;border-color:#0369a1}
     html.dark .etl-step-3 .etl-sub{color:#e0f2fe}
     @media (min-width:640px) and (max-width:1100px){.etl-step{padding:.625rem .4rem}.etl-sub{font-size:.625rem}}
+
+    /* Stage 04 card keeps its dark surface in light mode (card-elevated was overriding it with white) */
+    .card-elevated.dark-panel{background-color:#060e1d;background-image:radial-gradient(at 85% 20%,rgba(34,211,238,.16),transparent 52%),radial-gradient(at 15% 85%,rgba(2,132,199,.16),transparent 52%),linear-gradient(to right,rgba(56,189,248,.045) 1px,transparent 1px),linear-gradient(to bottom,rgba(56,189,248,.045) 1px,transparent 1px);background-size:100% 100%,100% 100%,32px 32px,32px 32px;border-color:rgba(34,211,238,.22);color:#fff}
+    .arch-stage .stage-desc{color:var(--muted)}
+    .card-elevated.dark-panel .stage-desc{color:#e2e8f0}
+
+    .tone-emerald{--tone:#047857;--tone-bg:#ecfdf5;--tone-line:#a7f3d0}
+    html.dark .tone-emerald{--tone:#6ee7b7;--tone-bg:rgba(6,78,59,.38);--tone-line:rgba(52,211,153,.28)}
   </style>
 </head>
 <body>
@@ -635,22 +643,22 @@
         <button type="button" class="arch-stage reveal card-elevated tone-sky rounded-2xl p-5 text-left flex flex-col gap-2 h-full" data-label="01 · Ingestion — MySQL, SQLite, Excel/CSV logs &amp; public web feeds">
           <span class="flex w-full items-center justify-between"><span class="mono text-xs font-extrabold tone-text">01 · INGESTION</span><span class="hidden lg:inline tone-text font-bold" aria-hidden="true">→</span></span>
           <span class="block font-bold ink">Raw Data Sources</span>
-          <span class="block text-xs muted leading-relaxed">MySQL &amp; SQLite databases, multi-tab Excel/CSV logs, carrier &amp; dispatch tables, and structured public web feeds.</span>
+          <span class="stage-desc block text-xs leading-relaxed">MySQL &amp; SQLite databases, multi-tab Excel/CSV logs, carrier &amp; dispatch tables, and structured public web feeds.</span>
         </button>
         <button type="button" class="arch-stage reveal card-elevated tone-cyan rounded-2xl p-5 text-left flex flex-col gap-2 h-full" style="--rd:70ms" data-label="02 · Transformation — Python (Pandas/NumPy), SQL CTEs, Power Query (M) &amp; VBA">
           <span class="flex w-full items-center justify-between"><span class="mono text-xs font-extrabold tone-text">02 · TRANSFORMATION</span><span class="hidden lg:inline tone-text font-bold" aria-hidden="true">→</span></span>
           <span class="block font-bold ink">Automated Cleaning</span>
-          <span class="block text-xs muted leading-relaxed">Python (Pandas, NumPy), SQL CTEs &amp; window functions, Excel Power Query (M), VBA, and Google Apps Script.</span>
+          <span class="stage-desc block text-xs leading-relaxed">Python (Pandas, NumPy), SQL CTEs &amp; window functions, Excel Power Query (M), VBA, and Google Apps Script.</span>
         </button>
         <button type="button" class="arch-stage reveal card-elevated tone-amber rounded-2xl p-5 text-left flex flex-col gap-2 h-full" style="--rd:140ms" data-label="03 · Validation — SciPy tests, DAX measures, RFM cohorts &amp; cost-vs.-SLA modeling">
           <span class="flex w-full items-center justify-between"><span class="mono text-xs font-extrabold tone-text">03 · VALIDATION</span><span class="hidden lg:inline tone-text font-bold" aria-hidden="true">→</span></span>
           <span class="block font-bold ink">Statistical &amp; BI Logic</span>
-          <span class="block text-xs muted leading-relaxed">SciPy hypothesis testing (A/B, Chi-square, t-tests), DAX measures, RFM cohorts, and cost-vs.-SLA modeling.</span>
+          <span class="stage-desc block text-xs leading-relaxed">SciPy hypothesis testing (A/B, Chi-square, t-tests), DAX measures, RFM cohorts, and cost-vs.-SLA modeling.</span>
         </button>
-        <button type="button" class="arch-stage reveal card-elevated dark-panel rounded-2xl p-5 text-left flex flex-col gap-2 h-full" style="--rd:210ms;border-color:rgba(34,211,238,.22)" data-label="04 · Action — Power BI &amp; Tableau dashboards and executive MIS reports">
-          <span class="block mono text-xs font-extrabold text-cyan-400">04 · ACTION</span>
-          <span class="block font-bold text-white">Decision-Ready Delivery</span>
-          <span class="block text-xs text-slate-300 leading-relaxed">Interactive Power BI &amp; Tableau dashboards and executive MIS reports built for immediate operational action.</span>
+        <button type="button" class="arch-stage reveal card-elevated tone-emerald rounded-2xl p-5 text-left flex flex-col gap-2 h-full" style="--rd:210ms" data-label="04 · Action — Power BI &amp; Tableau dashboards and executive MIS reports">
+          <span class="flex w-full items-center justify-between"><span class="mono text-xs font-extrabold tone-text">04 · ACTION</span></span>
+          <span class="block font-bold ink">Decision-Ready Delivery</span>
+          <span class="stage-desc block text-xs leading-relaxed">Interactive Power BI &amp; Tableau dashboards and executive MIS reports built for immediate operational action.</span>
         </button>
       </div>
 
