@@ -254,10 +254,13 @@
     html.dark .etl-step-3 .etl-sub{color:#e0f2fe}
     @media (min-width:640px) and (max-width:1100px){.etl-step{padding:.625rem .4rem}.etl-sub{font-size:.625rem}}
 
-    .arch-stage .stage-desc{color:var(--muted)!important}
 
     .tone-emerald{--tone:#047857;--tone-bg:#ecfdf5;--tone-line:#a7f3d0}
     html.dark .tone-emerald{--tone:#6ee7b7;--tone-bg:rgba(6,78,59,.38);--tone-line:rgba(52,211,153,.28)}
+
+    /* Architecture card descriptions: identical for all 4 cards */
+    .arch-desc{display:block;font-size:.75rem;line-height:1.625;color:#475569}
+    html.dark .arch-desc{color:#cbd5e1}
   </style>
 </head>
 <body>
@@ -640,22 +643,22 @@
         <button type="button" class="arch-stage reveal card-elevated tone-sky rounded-2xl p-5 text-left flex flex-col gap-2 h-full" data-label="01 · Ingestion — MySQL, SQLite, Excel/CSV logs &amp; public web feeds">
           <span class="flex w-full items-center justify-between"><span class="mono text-xs font-extrabold tone-text">01 · INGESTION</span><span class="hidden lg:inline tone-text font-bold" aria-hidden="true">→</span></span>
           <span class="block font-bold ink">Raw Data Sources</span>
-          <span class="stage-desc block text-xs leading-relaxed">MySQL &amp; SQLite databases, multi-tab Excel/CSV logs, carrier &amp; dispatch tables, and structured public web feeds.</span>
+          <span class="arch-desc">MySQL &amp; SQLite databases, multi-tab Excel/CSV logs, carrier &amp; dispatch tables, and structured public web feeds.</span>
         </button>
         <button type="button" class="arch-stage reveal card-elevated tone-cyan rounded-2xl p-5 text-left flex flex-col gap-2 h-full" style="--rd:70ms" data-label="02 · Transformation — Python (Pandas/NumPy), SQL CTEs, Power Query (M) &amp; VBA">
           <span class="flex w-full items-center justify-between"><span class="mono text-xs font-extrabold tone-text">02 · TRANSFORMATION</span><span class="hidden lg:inline tone-text font-bold" aria-hidden="true">→</span></span>
           <span class="block font-bold ink">Automated Cleaning</span>
-          <span class="stage-desc block text-xs leading-relaxed">Python (Pandas, NumPy), SQL CTEs &amp; window functions, Excel Power Query (M), VBA, and Google Apps Script.</span>
+          <span class="arch-desc">Python (Pandas, NumPy), SQL CTEs &amp; window functions, Excel Power Query (M), VBA, and Google Apps Script.</span>
         </button>
         <button type="button" class="arch-stage reveal card-elevated tone-amber rounded-2xl p-5 text-left flex flex-col gap-2 h-full" style="--rd:140ms" data-label="03 · Validation — SciPy tests, DAX measures, RFM cohorts &amp; cost-vs.-SLA modeling">
           <span class="flex w-full items-center justify-between"><span class="mono text-xs font-extrabold tone-text">03 · VALIDATION</span><span class="hidden lg:inline tone-text font-bold" aria-hidden="true">→</span></span>
           <span class="block font-bold ink">Statistical &amp; BI Logic</span>
-          <span class="stage-desc block text-xs leading-relaxed">SciPy hypothesis testing (A/B, Chi-square, t-tests), DAX measures, RFM cohorts, and cost-vs.-SLA modeling.</span>
+          <span class="arch-desc">SciPy hypothesis testing (A/B, Chi-square, t-tests), DAX measures, RFM cohorts, and cost-vs.-SLA modeling.</span>
         </button>
         <button type="button" class="arch-stage reveal card-elevated tone-emerald rounded-2xl p-5 text-left flex flex-col gap-2 h-full" style="--rd:210ms" data-label="04 · Action — Power BI &amp; Tableau dashboards and executive MIS reports">
           <span class="flex w-full items-center justify-between"><span class="mono text-xs font-extrabold tone-text">04 · ACTION</span></span>
           <span class="block font-bold ink">Decision-Ready Delivery</span>
-          <span class="stage-desc block text-xs leading-relaxed">Interactive Power BI &amp; Tableau dashboards and executive MIS reports built for immediate operational action.</span>
+          <span class="arch-desc">Interactive Power BI &amp; Tableau dashboards and executive MIS reports built for immediate operational action.</span>
         </button>
       </div>
 
