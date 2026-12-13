@@ -240,6 +240,19 @@
       #resume-print-area,#resume-print-area *{background:transparent!important;color:#0f172a!important;border-color:#cbd5e1!important}
       .no-print{display:none!important}
     }
+
+    /* ETL pipeline steps: text always stays inside its box */
+    .etl-step{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;min-width:0;width:100%;padding:.75rem .625rem;border-radius:.6rem;overflow:hidden;border:1px solid var(--line);background:var(--inset);color:var(--ink);transition:transform .2s var(--ease-silk)}
+    .etl-step:hover{transform:translate3d(0,-2px,0)}
+    .etl-title{display:block;max-width:100%;font-size:.75rem;font-weight:700;line-height:1.25}
+    .etl-sub{display:block;max-width:100%;font-size:.6875rem;line-height:1.35;color:var(--muted);overflow-wrap:anywhere;word-break:normal;hyphens:auto}
+    .etl-step-2{background:var(--tone-bg);border-color:var(--tone-line);color:var(--tone)}
+    .etl-step-2 .etl-sub{color:var(--tone)}
+    .etl-step-3{background:#0f172a;border-color:#0f172a;color:#fff}
+    .etl-step-3 .etl-sub{color:#cbd5e1}
+    html.dark .etl-step-3{background:#0369a1;border-color:#0369a1}
+    html.dark .etl-step-3 .etl-sub{color:#e0f2fe}
+    @media (min-width:640px) and (max-width:1100px){.etl-step{padding:.625rem .4rem}.etl-sub{font-size:.625rem}}
   </style>
 </head>
 <body>
@@ -559,16 +572,16 @@
             <div class="visual lg:col-span-6 well p-5 space-y-4">
 <div class="flex items-center justify-between gap-2 flex-wrap">
                 <span class="mono text-[11px] font-bold uppercase tracking-wider faint">Visual breakdown</span>
-                <span class="badge px-2 py-0.5 rounded text-[11px] font-semibold">Documented ETL scope</span>
+                <span class="badge px-2 py-0.5 rounded text-[11px] font-semibold whitespace-nowrap">Documented ETL scope</span>
               </div>
               <div class="box p-4 space-y-3">
                 <p class="text-xs font-semibold ink">3-stage automated pipeline</p>
-                <ol class="grid grid-cols-3 gap-2 text-center text-xs">
-                  <li class="lift p-3 rounded-lg well"><p class="font-bold ink">1. Extract</p><p class="text-[11px] muted mt-1">Python ingestion (within terms)</p></li>
-                  <li class="lift p-3 rounded-lg note badge"><p class="font-bold">2. Transform</p><p class="text-[11px] mt-1">Deduplicate &amp; standardize</p></li>
-                  <li class="lift p-3 rounded-lg bg-slate-900 dark:bg-sky-700 text-white"><p class="font-bold">3. Serve</p><p class="text-[11px] text-slate-300 dark:text-sky-100 mt-1">SQLite → Power BI</p></li>
+                <ol class="etl-steps grid grid-cols-1 sm:grid-cols-3 gap-2 text-center" style="list-style:none;margin:0;padding:0">
+                  <li class="etl-step etl-step-1"><span class="etl-title">1. Extract</span><span class="etl-sub">Python ingestion (within terms)</span></li>
+                  <li class="etl-step etl-step-2"><span class="etl-title">2. Transform</span><span class="etl-sub">Deduplicate &amp; standardize</span></li>
+                  <li class="etl-step etl-step-3"><span class="etl-title">3. Serve</span><span class="etl-sub">SQLite → Power BI</span></li>
                 </ol>
-                <svg viewBox="0 0 300 16" class="w-full h-4" aria-hidden="true">
+                <svg viewBox="0 0 300 16" class="hidden sm:block w-full h-4" aria-hidden="true">
                   <line x1="48" y1="8" x2="252" y2="8" stroke="#06b6d4" stroke-width="2" class="dash-flow"/>
                   <circle cx="48" cy="8" r="3" fill="#64748b"/><circle cx="150" cy="8" r="3" fill="#22d3ee"/><circle cx="252" cy="8" r="3" fill="#f59e0b"/>
                 </svg>
