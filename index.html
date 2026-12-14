@@ -111,12 +111,31 @@
       background-size:100% 100%,100% 100%,32px 32px,32px 32px;
     }
     .glass-nav{
-      background:rgba(245,248,252,.86);
-      -webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);
+      background:rgba(245,248,252,.82);
+      -webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);
       border-bottom:1px solid var(--line);
-      transition:background-color var(--theme-speed) var(--ease-smooth);
+      animation:headerDrop .65s var(--ease-silk) both;
+      transition:background-color var(--theme-speed) var(--ease-smooth),box-shadow .32s var(--ease-smooth),border-color .32s var(--ease-smooth);
     }
-    html.dark .glass-nav{background:rgba(5,10,20,.82)}
+    .glass-nav::after{
+      content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;pointer-events:none;opacity:0;
+      background:linear-gradient(90deg,transparent,rgba(3,105,161,.45),rgba(34,211,238,.65),rgba(245,158,11,.45),transparent);
+      transition:opacity .35s var(--ease-smooth);
+    }
+    html.dark .glass-nav{background:rgba(5,10,20,.78)}
+    .glass-nav.is-scrolled{
+      background:rgba(255,255,255,.92);
+      border-bottom-color:var(--line-strong);
+      box-shadow:0 10px 30px -16px rgba(2,132,199,.22),0 1px 3px rgba(15,23,42,.06);
+    }
+    .glass-nav.is-scrolled::after{opacity:1}
+    html.dark .glass-nav.is-scrolled{
+      background:rgba(5,10,20,.92);
+      box-shadow:0 12px 32px -12px rgba(0,0,0,.7),0 1px 0 rgba(34,211,238,.12);
+    }
+    .nav-inner{height:4.25rem;transition:height .28s var(--ease-silk)}
+    .glass-nav.is-scrolled .nav-inner{height:3.65rem}
+    @keyframes headerDrop{from{opacity:0;transform:translate3d(0,-10px,0)}to{opacity:1;transform:none}}
 
     .card-elevated{
       position:relative;background:var(--surface);border:1px solid var(--line);
@@ -162,15 +181,83 @@
     .btn-on-dark:hover{background:#1e293b;border-color:#22d3ee}
 
     /* ---------- Navigation ---------- */
-    .nav-link{position:relative;padding:4px 0;transition:color .24s var(--ease-smooth)}
-    .nav-link::after{
-      content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;border-radius:999px;
-      background:linear-gradient(90deg,#0284c7,#22d3ee);transform:scaleX(0);transform-origin:left;
-      transition:transform .28s var(--ease-silk);
+    .brand-link{transition:transform .28s var(--ease-silk)}
+    .brand-link:hover{transform:translate3d(0,-1px,0)}
+    .brand-badge{
+      position:relative;overflow:hidden;
+      background:linear-gradient(135deg,#0369a1 0%,#0284c7 48%,#06b6d4 100%);
+      background-size:180% 180%;
+      animation:badgeShift 6s ease-in-out infinite;
+      transition:transform .34s var(--ease-silk),box-shadow .32s var(--ease-smooth);
     }
-    .nav-link:hover,.nav-link[aria-current="true"]{color:var(--accent)}
-    .nav-link:hover::after,.nav-link[aria-current="true"]::after{transform:scaleX(1)}
-    .nav-link[aria-current="true"]{font-weight:600}
+    .brand-badge::after{
+      content:"";position:absolute;inset:0;transform:translateX(-130%) skewX(-20deg);
+      background:linear-gradient(90deg,transparent,rgba(255,255,255,.38),transparent);
+      animation:badgeSheen 5.5s var(--ease-silk) infinite;pointer-events:none;
+    }
+    .brand-link:hover .brand-badge{
+      transform:scale(1.06) rotate(-3deg);
+      box-shadow:0 8px 20px -6px rgba(6,182,212,.55);
+    }
+    .brand-name{transition:color .24s var(--ease-smooth)}
+    .brand-link:hover .brand-name{color:var(--accent)}
+    .brand-sub{letter-spacing:.1em;transition:letter-spacing .3s var(--ease-silk)}
+    .brand-link:hover .brand-sub{letter-spacing:.14em}
+    @keyframes badgeShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+    @keyframes badgeSheen{0%,72%{transform:translateX(-130%) skewX(-20deg)}100%{transform:translateX(140%) skewX(-20deg)}}
+
+    .nav-dock{
+      position:relative;display:flex;align-items:center;gap:.2rem;padding:.25rem;border-radius:999px;
+      background:var(--inset);border:1px solid var(--line);
+      box-shadow:inset 0 1px 2px rgba(15,23,42,.04);
+      transition:background-color var(--theme-speed) var(--ease-smooth),border-color .28s var(--ease-smooth),box-shadow .28s var(--ease-smooth);
+    }
+    .nav-dock:hover{border-color:var(--line-strong)}
+    .nav-pill{
+      position:absolute;top:.25rem;bottom:.25rem;left:0;border-radius:999px;pointer-events:none;opacity:0;
+      background:linear-gradient(135deg,#0369a1,#0e7490,#0284c7);
+      background-size:180% 100%;
+      box-shadow:0 6px 16px -6px rgba(3,105,161,.65);
+      transition:transform .38s var(--ease-silk),width .38s var(--ease-silk),opacity .22s var(--ease-smooth);
+      will-change:transform,width;
+    }
+    html.dark .nav-pill{
+      background:linear-gradient(135deg,#0284c7,#22d3ee,#06b6d4);
+      background-size:180% 100%;
+      box-shadow:0 6px 18px -6px rgba(34,211,238,.55);
+    }
+    .nav-link{
+      position:relative;z-index:1;padding:.38rem .85rem;border-radius:999px;white-space:nowrap;
+      font-size:.8125rem;font-weight:500;line-height:1.2;color:var(--muted);
+      transition:color .24s var(--ease-smooth),background-color .22s var(--ease-smooth),transform .24s var(--ease-silk);
+    }
+    .nav-link:not([aria-current="true"]):hover{color:var(--ink);background:rgba(2,132,199,.08);transform:translate3d(0,-1px,0)}
+    html.dark .nav-link:not([aria-current="true"]):hover{color:#fff;background:rgba(34,211,238,.10)}
+    .nav-link[aria-current="true"]{color:#fff;font-weight:600}
+    html.dark .nav-link[aria-current="true"]{color:#041018;font-weight:700}
+    .nav-cta{
+      position:relative;overflow:hidden;white-space:nowrap;
+      background:linear-gradient(135deg,#0369a1,#0e7490);color:#fff;border-color:transparent;
+      box-shadow:0 8px 18px -10px rgba(3,105,161,.75);
+    }
+    .nav-cta::after{
+      content:"";position:absolute;inset:0;transform:translateX(-110%) skewX(-18deg);
+      background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);
+      animation:ctaSheen 6s var(--ease-silk) infinite;
+      transition:transform .6s var(--ease-silk);pointer-events:none;
+    }
+    .nav-cta:hover{background:linear-gradient(135deg,#0284c7,#0891b2);border-color:transparent}
+    .nav-cta:hover::after{animation:none;transform:translateX(120%) skewX(-18deg)}
+    .nav-cta:hover svg{transform:translate3d(0,1.5px,0)}
+    .nav-cta svg{transition:transform .24s var(--ease-silk)}
+    @keyframes ctaSheen{0%,78%{transform:translateX(-110%) skewX(-18deg)}100%{transform:translateX(130%) skewX(-18deg)}}
+    .theme-btn:hover svg{transform:rotate(18deg) scale(1.08)}
+    .mobile-link{
+      display:flex;align-items:center;justify-content:space-between;padding:.7rem .75rem;border-radius:.65rem;
+      transition:background-color .2s var(--ease-smooth),color .2s var(--ease-smooth),transform .2s var(--ease-silk);
+    }
+    .mobile-link:hover{background:var(--inset);color:var(--accent);transform:translate3d(2px,0,0)}
+    .mobile-link[aria-current="true"]{background:var(--tone-bg,rgba(3,105,161,.1));color:var(--accent);font-weight:700}
 
     /* ---------- Tabs & filters ---------- */
     .pill-tab{
@@ -218,6 +305,23 @@
     .data-packet.is-running{animation:packetRun 1.75s var(--ease-silk) forwards}
     .lift{transition:transform .2s var(--ease-silk)} .lift:hover{transform:translate3d(0,-2px,0)}
 
+    /* ---------- Data Journey Animated Video Player ---------- */
+    .reel-frame{
+      background:linear-gradient(180deg,rgba(8,17,32,.96),rgba(5,10,20,.99));
+      border:1px solid rgba(56,189,248,.24);
+      box-shadow:0 24px 50px -26px rgba(2,132,199,.45),inset 0 1px 0 rgba(226,232,240,.08);
+    }
+    .reel-canvas-wrap{position:relative;width:100%;height:265px}
+    @media (min-width:640px){.reel-canvas-wrap{height:300px}}
+    @media (min-width:1024px){.reel-canvas-wrap{height:330px}}
+    .reel-stage-pill{
+      padding:.2rem .55rem;border-radius:999px;font-size:.6875rem;font-weight:600;white-space:nowrap;
+      color:#94a3b8;background:rgba(15,23,42,.85);border:1px solid rgba(51,65,85,.7);
+      transition:color .25s,background-color .25s,border-color .25s,transform .22s var(--ease-silk);cursor:pointer;
+    }
+    .reel-stage-pill:hover{color:#e2e8f0;border-color:rgba(34,211,238,.45);transform:translateY(-1px)}
+    .reel-stage-pill[aria-pressed="true"]{color:#041018;background:linear-gradient(135deg,#38bdf8,#22d3ee);border-color:transparent;font-weight:700}
+
     /* ---------- Range slider ---------- */
     input[type=range].slider{-webkit-appearance:none;appearance:none;height:6px;border-radius:999px;background:#cbd5e1;outline:none;cursor:pointer}
     html.dark input[type=range].slider{background:#1e293b}
@@ -228,7 +332,7 @@
 
     @media (prefers-reduced-motion:reduce){
       *,*::before,*::after,::view-transition-old(root),::view-transition-new(root){animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
-      .stagger,.reveal{opacity:1!important;translate:none!important;transform:none!important}
+      .stagger,.reveal,.hero-phrase,.hero-grad,.h-anim,.title-grad,.glass-nav{opacity:1!important;translate:none!important;transform:none!important}
     }
 
     /* ---------- Print: only the resume ---------- */
@@ -261,20 +365,203 @@
     .hero-title{font-weight:800;letter-spacing:-.02em;line-height:1.25;font-size:2rem;padding-block:.1em;text-wrap:balance}
     @media (min-width:640px){.hero-title{font-size:2.5rem;line-height:1.22}}
     @media (min-width:1024px){.hero-title{font-size:2.75rem;line-height:1.2}}
-    .hero-grad{display:inline;padding-bottom:.15em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+    .hero-phrase{display:inline-block;opacity:0;animation:heroPhraseIn .7s var(--ease-silk) forwards;animation-delay:var(--d,90ms)}
+    .hero-grad{
+      display:inline;padding-bottom:.15em;-webkit-box-decoration-break:clone;box-decoration-break:clone;
+      background-image:linear-gradient(110deg,#0369a1 0%,#0891b2 28%,#d97706 52%,#0891b2 76%,#0369a1 100%);
+      background-size:220% 100%;
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+      opacity:0;animation:heroFadeIn .75s var(--ease-silk) .22s forwards,heroGradFlow 7s ease-in-out infinite;
+    }
+    html.dark .hero-grad{
+      background-image:linear-gradient(110deg,#7dd3fc 0%,#67e8f9 28%,#fcd34d 52%,#67e8f9 76%,#7dd3fc 100%);
+    }
+    @keyframes heroPhraseIn{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
+    @keyframes heroFadeIn{from{opacity:0}to{opacity:1}}
+    @keyframes heroGradFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+
+    /* Unified heading animations across every section & card (GPU-composited, zero overlap) */
+    .h-anim{opacity:0;transform:translate3d(0,12px,0);transition:opacity .65s var(--ease-silk) .06s,transform .65s var(--ease-silk) .06s,color .26s var(--ease-smooth)}
+    .reveal.is-visible .h-anim,.h-anim.is-visible{opacity:1;transform:none}
+    .title-grad{
+      display:inline;padding-bottom:.12em;-webkit-box-decoration-break:clone;box-decoration-break:clone;
+      background-image:linear-gradient(110deg,#0369a1 0%,#0891b2 28%,#d97706 52%,#0891b2 76%,#0369a1 100%);
+      background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+      animation:heroGradFlow 7s ease-in-out infinite;
+    }
+    html.dark .title-grad{
+      background-image:linear-gradient(110deg,#7dd3fc 0%,#67e8f9 28%,#fcd34d 52%,#67e8f9 76%,#7dd3fc 100%);
+    }
+    @media (hover:hover){
+      .card-elevated:hover .h-anim{color:var(--tone,var(--accent))}
+    }
 
     /* Skill chips: prominent, tone-coloured tags */
     .skill-chip{padding:.3rem .65rem;border-radius:.5rem;font-size:.75rem;font-weight:600;line-height:1.2;color:var(--tone);background:var(--tone-bg);border:1px solid var(--tone-line);transition:transform .2s var(--ease-silk),box-shadow .2s}
     .skill-chip:hover{transform:translate3d(0,-2px,0);box-shadow:0 6px 14px -8px var(--tone)}
 
-    /* Hire-Ready Snapshot card */
+    /* Live BI Workbench & Stat Cards */
     .snap-bar{height:3px;background:linear-gradient(90deg,#0284c7,#22d3ee,#f59e0b,#22d3ee,#0284c7);background-size:200% 100%;animation:barSlide 6s linear infinite}
     @keyframes barSlide{to{background-position:-200% 0}}
     .snap-stat{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.125rem;padding:.75rem .5rem;border-radius:.75rem;background:rgba(15,23,42,.9);border:1px solid #1e293b;transition:transform .3s var(--ease-silk),border-color .3s}
     .snap-stat:hover{transform:translate3d(0,-2px,0);border-color:rgba(34,211,238,.45)}
     .snap-chip{padding:.28rem .6rem;border-radius:999px;font-size:.75rem;font-weight:600;line-height:1.2;color:#a5f3fc;background:rgba(34,211,238,.10);border:1px solid rgba(34,211,238,.28);opacity:0;animation:chipIn .5s var(--ease-silk) forwards;animation-delay:calc(.7s + var(--i,0) * 70ms);transition:background-color .2s,transform .2s}
     .snap-chip:hover{background:rgba(34,211,238,.2);transform:translate3d(0,-2px,0)}
+
+    /* Hero Live BI Command Center */
+    .bi-cmd{
+      position:relative;overflow:hidden;border-radius:1.15rem;
+      border:1px solid rgba(34,211,238,.26);
+      box-shadow:0 28px 60px -28px rgba(2,132,199,.52),inset 0 1px 0 rgba(226,232,240,.10);
+      transition:transform .35s var(--ease-silk),box-shadow .35s var(--ease-smooth),border-color .3s;
+      will-change:transform;
+    }
+    .bi-cmd:hover{border-color:rgba(34,211,238,.48);box-shadow:0 34px 70px -28px rgba(34,211,238,.42),inset 0 1px 0 rgba(226,232,240,.14)}
+    .bi-tab{
+      padding:.25rem .6rem;border-radius:.45rem;font-size:.6875rem;font-weight:600;cursor:pointer;
+      color:#94a3b8;background:transparent;border:1px solid transparent;white-space:nowrap;
+      transition:color .22s,background-color .22s,border-color .22s,transform .2s var(--ease-silk);
+      touch-action:manipulation;
+    }
+    .bi-tab:hover{color:#e2e8f0}
+    .bi-tab[aria-selected="true"]{color:#041018;background:linear-gradient(135deg,#38bdf8,#22d3ee);font-weight:700}
+    .bi-chart-box{background:rgba(8,17,32,.78);border:1px solid rgba(56,189,248,.16);border-radius:.85rem}
+    .bi-path{transition:d .6s var(--ease-silk),stroke .35s}
+    .bi-area{transition:d .6s var(--ease-silk),fill .35s}
+    .bi-bar{transform-box:fill-box;transform-origin:bottom;transition:height .55s var(--ease-silk),y .55s var(--ease-silk),fill .35s}
+    .bi-pulse-dot{animation:biPulse 2s ease-in-out infinite}
+    @keyframes biPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.45);opacity:.65}}
+
+    /* Futuristic Iron-Man Inspired Analytics Command HUD (60fps GPU-composited) */
+    .hud-frame{
+      position:relative;overflow:hidden;border-radius:1.15rem;contain:layout paint;
+      border:1px solid rgba(34,211,238,.28);
+      box-shadow:0 26px 60px -28px rgba(2,132,199,.45),inset 0 1px 0 rgba(226,232,240,.09);
+    }
+    .hud-frame *{animation-play-state:paused}
+    .hud-frame.in-view *{animation-play-state:running}
+    .hud-ring-cw{transform-origin:180px 180px;animation:hudSpin 30s linear infinite;will-change:transform}
+    .hud-ring-ccw{transform-origin:180px 180px;animation:hudSpinRev 20s linear infinite;will-change:transform}
+    .hud-ring-fast{transform-origin:180px 180px;animation:hudSpin 12s linear infinite;will-change:transform}
+    .hud-sweep{transform-origin:180px 180px;animation:hudSpin 6.5s linear infinite;will-change:transform}
+    .hud-core-pulse{transform-origin:180px 180px;animation:hudPulse 2.8s ease-in-out infinite}
+    .hud-lock-beam{transform-origin:180px 180px;transition:transform .55s var(--ease-silk)}
+    .hud-node{cursor:pointer;transition:opacity .25s}
+    .hud-node circle.hud-node-bg{transition:fill .25s,stroke .25s,r .25s}
+    .hud-pill{
+      padding:.25rem .6rem;border-radius:.45rem;font-size:.6875rem;font-weight:600;cursor:pointer;
+      color:#94a3b8;background:rgba(15,23,42,.85);border:1px solid rgba(51,65,85,.75);white-space:nowrap;
+      transition:color .22s,background-color .22s,border-color .22s,transform .2s var(--ease-silk);
+      touch-action:manipulation;
+    }
+    .hud-pill:hover{color:#e2e8f0;border-color:rgba(34,211,238,.45)}
+    .hud-pill[aria-pressed="true"]{color:#041018;background:linear-gradient(135deg,#38bdf8,#22d3ee);border-color:transparent;font-weight:700}
+    .hud-stat{background:rgba(8,17,32,.82);border:1px solid rgba(56,189,248,.16);border-radius:.75rem;padding:.75rem}
+    @keyframes hudSpin{to{transform:rotate(360deg)}}
+    @keyframes hudSpinRev{to{transform:rotate(-360deg)}}
+    @keyframes hudPulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.08);opacity:.55}}
+    .hud-corner{position:absolute;width:12px;height:12px;border-color:rgba(34,211,238,.55);pointer-events:none}
+    .hud-tl{top:10px;left:10px;border-top:2px solid;border-left:2px solid;border-top-left-radius:4px}
+    .hud-tr{top:10px;right:10px;border-top:2px solid;border-right:2px solid;border-top-right-radius:4px}
+    .hud-bl{bottom:10px;left:10px;border-bottom:2px solid;border-left:2px solid;border-bottom-left-radius:4px}
+    .hud-br{bottom:10px;right:10px;border-bottom:2px solid;border-right:2px solid;border-bottom-right-radius:4px}
     @keyframes chipIn{from{opacity:0;transform:translate3d(0,6px,0) scale(.96)}to{opacity:1;transform:none}}
+
+    /* GitHub repo buttons + status badges */
+    .repo-btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;width:100%;padding:.6rem 1rem;border-radius:.75rem;font-size:.8125rem;font-weight:600;line-height:1.2;color:#fff;
+      background:linear-gradient(135deg,#0f172a 0%,#0369a1 100%);border:1px solid rgba(34,211,238,.28);box-shadow:0 8px 18px -12px rgba(3,105,161,.8);
+      transition:transform .24s var(--ease-silk),box-shadow .24s var(--ease-smooth),border-color .24s,filter .24s}
+    @media (min-width:480px){.repo-btn{width:auto}}
+    .repo-btn:hover{transform:translate3d(0,-2px,0);border-color:rgba(34,211,238,.7);box-shadow:0 14px 26px -14px rgba(34,211,238,.65);filter:brightness(1.08)}
+    .repo-btn:active{transform:scale(.98)}
+    .repo-btn:focus-visible{outline:2px solid #22d3ee;outline-offset:3px}
+    .repo-arrow{transition:transform .24s var(--ease-silk);opacity:.85}
+    .repo-btn:hover .repo-arrow{transform:translate(2px,-2px)}
+    html.dark .repo-btn{background:linear-gradient(135deg,#0369a1 0%,#0e7490 100%)}
+    .status-badge{display:inline-flex;align-items:center;gap:.4rem;padding:.2rem .55rem;border-radius:999px;font-size:.6875rem;font-weight:600;line-height:1.2;white-space:nowrap;color:var(--muted);background:var(--inset);border:1px solid var(--line-strong)}
+    .status-dot{width:.4rem;height:.4rem;border-radius:999px;background:#f59e0b;box-shadow:0 0 0 0 rgba(245,158,11,.6);animation:statusPulse 2.4s ease-out infinite}
+    @keyframes statusPulse{0%{box-shadow:0 0 0 0 rgba(245,158,11,.55)}70%,100%{box-shadow:0 0 0 6px rgba(245,158,11,0)}}
+    .plan-tag{display:inline-block;margin-right:.35rem;padding:.05rem .4rem;border-radius:.3rem;font-size:.625rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;vertical-align:.05em;color:var(--tone);background:var(--tone-bg);border:1px solid var(--tone-line)}
+
+    /* Animated project illustrations (concept art, not project data) */
+    .art{position:relative;overflow:hidden;height:7.5rem;border-radius:1rem;border:1px solid var(--tone-line);contain:layout paint;
+      background:radial-gradient(circle at 15% 20%,var(--tone-bg),transparent 60%),radial-gradient(var(--tone-line) 1px,transparent 1px),var(--inset);background-size:100% 100%,18px 18px,100% 100%}
+    @media (min-width:640px){.art{height:9rem}}
+    .art svg{transition:transform .6s var(--ease-silk)}
+    @media (hover:hover){.card-elevated:hover .art svg{transform:scale(1.03)}}
+
+    /* Project Preview Screen Cards (reference-style 2-up + 1-wide) */
+    .pv-wrap{border-top:1px solid var(--line);padding-top:1rem;margin-top:.25rem}
+    .pv-card{
+      background:var(--surface);border:1px solid var(--line-strong);border-radius:.85rem;overflow:hidden;
+      display:flex;flex-direction:column;box-shadow:0 4px 14px -6px rgba(15,23,42,.08);
+      transition:transform .26s var(--ease-silk),border-color .24s var(--ease-smooth),box-shadow .26s var(--ease-smooth);
+    }
+    html.dark .pv-card{background:#0b1528;box-shadow:0 6px 18px -8px rgba(0,0,0,.45)}
+    @media (hover:hover){.pv-card:hover{transform:translate3d(0,-2px,0);border-color:var(--tone)}}
+    .pv-screen{
+      background:#f8fafc;border-bottom:1px solid var(--line);padding:.65rem;min-height:6.5rem;
+      display:flex;flex-direction:column;justify-content:center;gap:.35rem;overflow:hidden;
+    }
+    html.dark .pv-screen{background:#060e1d}
+    .pv-screen-wide{min-height:7.5rem}
+    .pv-cap{
+      padding:.5rem .75rem;font-size:.75rem;font-weight:600;color:var(--ink);
+      background:var(--surface);line-height:1.3;
+    }
+    html.dark .pv-cap{background:#0c1629}
+    .pv-code{
+      font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.625rem;line-height:1.45;
+      color:#0f172a;white-space:pre-wrap;word-break:break-word;
+    }
+    html.dark .pv-code{color:#e2e8f0}
+    .pv-tbl{width:100%;border-collapse:collapse;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.6rem;line-height:1.35;color:var(--ink)}
+    .pv-tbl th{text-align:left;font-weight:700;color:var(--faint);border-bottom:1px solid var(--line-strong);padding:.2rem .3rem;white-space:nowrap}
+    .pv-tbl td{padding:.22rem .3rem;border-bottom:1px solid var(--line);white-space:nowrap}
+    .pv-tbl tr:last-child td{border-bottom:none}
+    .pv-tbl-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+    .btt-btn{
+      position:fixed;bottom:1.25rem;left:1.25rem;z-index:45;
+      width:2.5rem;height:2.5rem;border-radius:999px;display:flex;align-items:center;justify-content:center;
+      background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);
+      box-shadow:0 8px 20px -6px rgba(15,23,42,.22);cursor:pointer;
+      opacity:0;pointer-events:none;transform:translate3d(0,10px,0);
+      transition:opacity .28s var(--ease-smooth),transform .28s var(--ease-silk),border-color .22s,color .22s;
+    }
+    .btt-btn.is-shown{opacity:1;pointer-events:auto;transform:none}
+    .btt-btn:hover{border-color:var(--accent);color:var(--accent);transform:translate3d(0,-2px,0)}
+    .btn,.pill-tab,.vtab,.seg-btn,.reel-stage-pill,.btt-btn,.arch-stage{touch-action:manipulation}
+    @media (max-width:639px){
+      .vtab{padding:.375rem .7rem}
+      .seg-btn{padding:.25rem .55rem}
+    }
+    .art *{animation-play-state:paused}
+    .art.in-view *{animation-play-state:running}
+    .art .a-line{stroke:var(--tone)}
+    .art .a-hub circle{fill:var(--surface);stroke:var(--tone);stroke-width:2}
+    .art .a-fill,.art .bar,.art .ci-move{fill:var(--tone);stroke:none}
+    .art .ci-move{stroke:var(--tone);stroke-width:2.4}
+    .art .a-box{fill:var(--surface);stroke:var(--tone);stroke-width:2}
+    .art .a-db path,.art .a-db ellipse{fill:var(--surface);stroke:var(--tone);stroke-width:2}
+    .art .a-db-bot{fill:var(--tone-bg)}
+    .art .spin{stroke:var(--tone);transform-origin:200px 62px;animation:artSpin 6s linear infinite}
+    .art .a-needle{stroke:var(--ink)}
+    .art .pk{fill:#f59e0b;filter:drop-shadow(0 0 4px rgba(245,158,11,.7));offset-rotate:0deg;animation:pkRun 5s linear infinite}
+    .art .a-pulse{fill:rgba(245,158,11,.35);transform-box:fill-box;transform-origin:center;animation:artPulse 2.2s ease-out infinite}
+    .art .drop{animation:artDrop 3.4s linear infinite}
+    .art .bar{transform-box:fill-box;transform-origin:bottom;animation:artGrow 2.8s var(--ease-silk) infinite alternate}
+    .art .grow{fill:var(--c);transform-box:fill-box;transform-origin:bottom;animation:artGrow 2.6s var(--ease-silk) infinite alternate}
+    .art .cell{fill:var(--tone);opacity:var(--o);animation:artCell 3.2s ease-in-out infinite alternate}
+    .art .ci-move{animation:ciShift 3.4s ease-in-out infinite alternate}
+    .art .needle{animation:artNeedle 4s ease-in-out infinite alternate}
+    @keyframes pkRun{from{offset-distance:0%}to{offset-distance:100%}}
+    @keyframes artSpin{to{transform:rotate(360deg)}}
+    @keyframes artPulse{0%{transform:scale(.8);opacity:.9}100%{transform:scale(2.1);opacity:0}}
+    @keyframes artDrop{0%{transform:translateY(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(92px);opacity:0}}
+    @keyframes artGrow{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+    @keyframes artCell{from{opacity:calc(var(--o) * .45)}to{opacity:var(--o)}}
+    @keyframes ciShift{from{transform:translateX(0)}to{transform:translateX(70px)}}
+    @keyframes artNeedle{from{transform:rotate(-55deg)}to{transform:rotate(55deg)}}
   </style>
 </head>
 <body>
@@ -282,28 +569,47 @@
   <div id="scroll-progress" aria-hidden="true" class="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-sky-600 via-cyan-400 to-amber-400 z-50 origin-left will-change-transform" style="transform:scaleX(0)"></div>
 
   <header id="site-header" class="glass-nav sticky top-0 z-40">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <a href="#hero" class="flex items-center gap-2.5 shrink-0 group" aria-label="Yash Sharma — back to top">
-        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-700 via-sky-600 to-cyan-500 text-white flex items-center justify-center text-xs font-extrabold shadow-sm transition-transform duration-300 group-hover:scale-105">YS</span>
+    <div class="nav-inner max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3 sm:gap-4">
+      <a href="#hero" class="brand-link flex items-center gap-2.5 shrink-0 group whitespace-nowrap" aria-label="Yash Sharma — back to top">
+        <span class="brand-badge w-9 h-9 rounded-xl text-white flex items-center justify-center text-xs font-extrabold shadow-sm ring-1 ring-white/25">YS</span>
         <span class="flex flex-col leading-none">
-          <span class="text-sm sm:text-base font-extrabold tracking-tight ink">Yash Sharma</span>
-          <span class="mono text-[10px] accent tracking-wider uppercase mt-1 hidden sm:block">Analytics &amp; BI</span>
+          <span class="brand-name text-sm sm:text-base font-extrabold tracking-tight ink">Yash Sharma</span>
+          <span class="brand-sub mono text-[10px] accent uppercase mt-1 hidden sm:flex items-center gap-1.5">
+            <span class="relative flex h-1.5 w-1.5" aria-hidden="true"><span class="ping absolute inline-flex h-full w-full rounded-full bg-emerald-400"></span><span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500"></span></span>
+            Analytics &amp; BI
+          </span>
         </span>
       </a>
-      <nav class="hidden lg:flex items-center gap-5 text-sm font-medium muted" aria-label="Primary"><a href="#why-hire" class="nav-link">Why Hire Me</a><a href="#projects" class="nav-link">Case Studies</a><a href="#skills" class="nav-link">Skills</a><a href="#architecture" class="nav-link">How I Work</a><a href="#contact" class="nav-link">Contact</a></nav>
-      <div class="flex items-center gap-2">
-        <button id="theme-toggle" type="button" class="btn btn-sm" aria-pressed="false" aria-label="Toggle dark mode" title="Toggle theme (press D)">
-          <svg id="icon-sun" class="hidden w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
-          <svg id="icon-moon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+      <nav class="hidden lg:block shrink-0" aria-label="Primary">
+        <div id="nav-dock" class="nav-dock">
+          <span id="nav-pill" class="nav-pill" aria-hidden="true"></span>
+          <a href="#why-hire" class="nav-link">Why Hire Me</a>
+          <a href="#projects" class="nav-link">Case Studies</a>
+          <a href="#skills" class="nav-link">Skills</a>
+          <a href="#architecture" class="nav-link">How I Work</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </div>
+      </nav>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="theme-toggle" type="button" class="btn btn-sm theme-btn !rounded-full whitespace-nowrap" aria-pressed="false" aria-label="Toggle dark mode" title="Toggle theme (press D)">
+          <svg id="icon-sun" class="hidden w-4 h-4 text-amber-400 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg id="icon-moon" class="w-4 h-4 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
           <span id="theme-label" class="hidden sm:inline">Dark</span>
         </button>
-        <button type="button" data-open-resume class="btn btn-sm !bg-slate-950 !text-white dark:!bg-sky-600 !border-transparent"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg><span>Resume</span></button>
-        <button id="menu-btn" type="button" class="lg:hidden btn btn-sm !p-2" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <button type="button" data-open-resume class="btn btn-sm nav-cta !rounded-full !px-3.5"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg><span>Resume</span></button>
+        <button id="menu-btn" type="button" class="lg:hidden btn btn-sm !rounded-full !p-2" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false">
+          <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg id="menu-icon-close" class="hidden w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
     </div>
-    <nav id="mobile-menu" hidden class="lg:hidden panel-in px-4 py-2 text-sm font-medium ink border-t" style="background:var(--surface);border-color:var(--line)" aria-label="Mobile"><a href="#why-hire" class="mobile-link block py-2.5 border-b last:border-0" style="border-color:var(--line)">Why Hire Me</a><a href="#projects" class="mobile-link block py-2.5 border-b last:border-0" style="border-color:var(--line)">Case Studies</a><a href="#skills" class="mobile-link block py-2.5 border-b last:border-0" style="border-color:var(--line)">Skills</a><a href="#architecture" class="mobile-link block py-2.5 border-b last:border-0" style="border-color:var(--line)">How I Work</a><a href="#contact" class="mobile-link block py-2.5 border-b last:border-0" style="border-color:var(--line)">Contact</a></nav>
+    <nav id="mobile-menu" hidden class="lg:hidden panel-in px-4 py-3 text-sm font-medium ink border-t shadow-lg space-y-1" style="background:var(--surface);border-color:var(--line)" aria-label="Mobile">
+      <a href="#why-hire" class="mobile-link"><span>Why Hire Me</span><span class="text-xs faint" aria-hidden="true">→</span></a>
+      <a href="#projects" class="mobile-link"><span>Case Studies</span><span class="text-xs faint" aria-hidden="true">→</span></a>
+      <a href="#skills" class="mobile-link"><span>Skills</span><span class="text-xs faint" aria-hidden="true">→</span></a>
+      <a href="#architecture" class="mobile-link"><span>How I Work</span><span class="text-xs faint" aria-hidden="true">→</span></a>
+      <a href="#contact" class="mobile-link"><span>Contact</span><span class="text-xs faint" aria-hidden="true">→</span></a>
+    </nav>
   </header>
 
   <main id="main-content" tabindex="-1">
@@ -319,7 +625,7 @@
               Data Analyst · Business Analyst · MIS &amp; BI
             </p>
             <h1 id="hero-title" class="stagger hero-title ink" style="--i:1">
-              Messy data in. <span class="hero-grad bg-gradient-to-r from-sky-700 via-cyan-600 to-amber-600 dark:from-sky-300 dark:via-cyan-300 dark:to-amber-300 bg-clip-text text-transparent">Automated MIS and trusted decisions</span> out.
+              <span class="hero-phrase" style="--d:80ms">Messy data in.</span> <span class="hero-grad">Automated MIS and trusted decisions</span> <span class="hero-phrase" style="--d:320ms">out.</span>
             </h1>
             <p class="stagger text-base sm:text-lg muted leading-relaxed max-w-2xl" style="--i:2">
               I design end-to-end analytical workflows that replace manual spreadsheet bottlenecks with structured SQL pipelines, automated Power Query models, and executive-ready Power BI and Tableau dashboards. Across supply chain, SaaS, fintech, and retail datasets, I pair statistical testing with commercial unit economics so stakeholders act on verified evidence rather than guesswork.
@@ -332,45 +638,92 @@
             </div>
           </div>
 
-          <aside class="lg:col-span-5 stagger" style="--i:4" aria-labelledby="snapshot-title">
-            <div class="float dark-panel snap-card relative overflow-hidden rounded-2xl border" style="border-color:rgba(34,211,238,.22);box-shadow:0 30px 60px -30px rgba(2,132,199,.45)">
+          <aside class="lg:col-span-5 stagger" style="--i:4" aria-labelledby="workbench-title">
+            <div id="bi-cmd" class="float dark-panel bi-cmd">
               <div class="snap-bar" aria-hidden="true"></div>
-              <div class="p-6 sm:p-7 space-y-5">
-                <div class="flex items-start justify-between gap-3 flex-wrap">
-                  <div class="min-w-0">
-                    <p id="snapshot-title" class="mono text-[11px] font-semibold uppercase tracking-widest text-cyan-400">Hire-Ready Snapshot</p>
-                    <p class="text-xl font-bold mt-1 tracking-tight">Yash Sharma</p>
-                    <p class="text-xs text-slate-300 mt-0.5">Data Analyst · Business Analyst · MIS &amp; BI</p>
+              <div class="p-5 sm:p-6 space-y-4">
+                <!-- Header row -->
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="relative flex h-2 w-2 shrink-0" aria-hidden="true"><span class="ping absolute inline-flex h-full w-full rounded-full bg-cyan-400"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-cyan-400"></span></span>
+                    <p id="workbench-title" class="mono text-[11px] font-bold uppercase tracking-widest text-cyan-300 truncate">Live BI Workbench</p>
                   </div>
-                  <span class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-semibold border border-emerald-400/30 whitespace-nowrap">
-                    <span class="relative flex h-2 w-2" aria-hidden="true"><span class="ping absolute inline-flex h-full w-full rounded-full bg-emerald-400"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span></span>Open to Roles
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[11px] font-semibold border border-emerald-400/30 whitespace-nowrap">
+                    <span class="relative flex h-1.5 w-1.5" aria-hidden="true"><span class="ping absolute inline-flex h-full w-full rounded-full bg-emerald-400"></span><span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-400"></span></span>
+                    Open to Roles
                   </span>
                 </div>
 
-                <div class="grid grid-cols-3 gap-3 text-center" style="font-variant-numeric:tabular-nums">
-                  <div class="snap-stat"><p class="text-2xl font-extrabold text-white count-up" data-target="5">5</p><p class="text-[11px] text-slate-300 leading-tight">End-to-End Case Studies</p></div>
-                  <div class="snap-stat"><p class="text-2xl font-extrabold text-cyan-400 count-up" data-target="4">4</p><p class="text-[11px] text-slate-300 leading-tight">Core Business Domains</p></div>
-                  <div class="snap-stat"><p class="text-2xl font-extrabold text-amber-400 count-up" data-target="3">3</p><p class="text-[11px] text-slate-300 leading-tight">BI &amp; Query Stacks</p></div>
+                <!-- Interactive Domain Switcher -->
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <div class="inline-flex items-center gap-1 p-1 rounded-lg bg-slate-900/90 border border-slate-800" role="tablist" aria-label="BI domain lens">
+                    <button type="button" role="tab" class="bi-tab" data-bi-idx="0" aria-selected="true">Ops &amp; SLA</button>
+                    <button type="button" role="tab" class="bi-tab" data-bi-idx="1" aria-selected="false">SaaS Funnel</button>
+                    <button type="button" role="tab" class="bi-tab" data-bi-idx="2" aria-selected="false">Credit Risk</button>
+                  </div>
+                  <span id="bi-stack-tag" class="mono text-[10px] font-semibold text-slate-400">Power Query · Tableau</span>
                 </div>
 
-                <div>
-                  <p class="mono text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2">Top skills</p>
-                  <ul class="flex flex-wrap gap-1.5" role="list">
-<li class="snap-chip" style="--i:0">SQL</li>
-<li class="snap-chip" style="--i:1">Python</li>
-<li class="snap-chip" style="--i:2">Power BI</li>
-<li class="snap-chip" style="--i:3">Tableau</li>
-<li class="snap-chip" style="--i:4">Power Query</li>
-<li class="snap-chip" style="--i:5">DAX</li>
-<li class="snap-chip" style="--i:6">Excel VBA</li>
+                <!-- Live Animated Telemetry Chart -->
+                <div class="bi-chart-box p-3.5 space-y-2.5">
+                  <div class="flex items-baseline justify-between gap-2">
+                    <div>
+                      <p id="bi-kpi-label" class="text-[11px] text-slate-400 font-medium">Hub SLA &amp; Freight Model</p>
+                      <p id="bi-kpi-val" class="text-lg sm:text-xl font-extrabold text-white tracking-tight mt-0.5">Route Bottleneck Lens</p>
+                    </div>
+                    <span id="bi-badge" class="mono text-[10px] font-bold px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-400/25 whitespace-nowrap">Pre-Validation</span>
+                  </div>
+
+                  <svg viewBox="0 0 320 96" class="w-full h-24 overflow-visible" role="img" aria-label="Animated analytics trend and bar telemetry chart">
+                    <defs>
+                      <linearGradient id="biGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.34"/>
+                        <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.0"/>
+                      </linearGradient>
+                    </defs>
+                    <line x1="0" y1="24" x2="320" y2="24" stroke="rgba(148,163,184,0.12)" stroke-dasharray="3 3"/>
+                    <line x1="0" y1="54" x2="320" y2="54" stroke="rgba(148,163,184,0.12)" stroke-dasharray="3 3"/>
+                    <!-- Background mini bars -->
+                    <g opacity="0.45">
+                      <rect id="bi-b1" class="bi-bar" x="18" y="62" width="14" height="30" rx="3" fill="#0284c7"/>
+                      <rect id="bi-b2" class="bi-bar" x="58" y="48" width="14" height="44" rx="3" fill="#0284c7"/>
+                      <rect id="bi-b3" class="bi-bar" x="98" y="54" width="14" height="38" rx="3" fill="#0891b2"/>
+                      <rect id="bi-b4" class="bi-bar" x="138" y="38" width="14" height="54" rx="3" fill="#0891b2"/>
+                      <rect id="bi-b5" class="bi-bar" x="178" y="44" width="14" height="48" rx="3" fill="#06b6d4"/>
+                      <rect id="bi-b6" class="bi-bar" x="218" y="30" width="14" height="62" rx="3" fill="#22d3ee"/>
+                      <rect id="bi-b7" class="bi-bar" x="258" y="22" width="14" height="70" rx="3" fill="#22d3ee"/>
+                      <rect id="bi-b8" class="bi-bar" x="294" y="16" width="14" height="76" rx="3" fill="#34d399"/>
+                    </g>
+                    <!-- Smooth morphing trend area + line -->
+                    <path id="bi-area" class="bi-area" d="M 10 74 C 60 66, 95 44, 145 48 C 195 52, 240 24, 308 18 L 308 92 L 10 92 Z" fill="url(#biGrad)"/>
+                    <path id="bi-line" class="bi-path" d="M 10 74 C 60 66, 95 44, 145 48 C 195 52, 240 24, 308 18" fill="none" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round"/>
+                    <circle id="bi-dot" cx="308" cy="18" r="4.5" fill="#fff" stroke="#22d3ee" stroke-width="2.5" class="svg-move bi-pulse-dot" style="transform-box:fill-box;transform-origin:center"/>
+                  </svg>
+                </div>
+
+                <!-- 3 Core Recruiter Metrics -->
+                <div class="grid grid-cols-3 gap-2.5 text-center" style="font-variant-numeric:tabular-nums">
+                  <div class="snap-stat !py-2.5"><p class="text-xl font-extrabold text-white count-up" data-target="5">5</p><p class="text-[10px] text-slate-300 leading-tight">Case Studies</p></div>
+                  <div class="snap-stat !py-2.5"><p class="text-xl font-extrabold text-cyan-400 count-up" data-target="4">4</p><p class="text-[10px] text-slate-300 leading-tight">Domains</p></div>
+                  <div class="snap-stat !py-2.5"><p class="text-xl font-extrabold text-amber-400 count-up" data-target="3">3</p><p class="text-[10px] text-slate-300 leading-tight">BI &amp; Query Stacks</p></div>
+                </div>
+
+                <!-- Animated Toolkit Strip & Location -->
+                <div class="border-t pt-3.5 space-y-2.5" style="border-color:rgba(51,65,85,.85)">
+                  <ul class="flex flex-wrap gap-1.5" role="list" aria-label="Core analytics toolkit">
+                    <li class="snap-chip" style="--i:0">SQL</li>
+                    <li class="snap-chip" style="--i:1">Python</li>
+                    <li class="snap-chip" style="--i:2">Power BI</li>
+                    <li class="snap-chip" style="--i:3">Tableau</li>
+                    <li class="snap-chip" style="--i:4">Power Query</li>
+                    <li class="snap-chip" style="--i:5">DAX</li>
+                    <li class="snap-chip" style="--i:6">VBA</li>
                   </ul>
+                  <p class="mono text-[11px] text-slate-400 flex items-center justify-between gap-2 flex-wrap">
+                    <span>Rewari, Haryana, India</span>
+                    <span class="text-cyan-300 font-semibold">MIS · SQL · BI</span>
+                  </p>
                 </div>
-
-                <dl class="space-y-2.5 text-xs sm:text-sm border-t pt-4" style="border-color:rgba(51,65,85,.9)">
-                  <div class="grid grid-cols-[6.75rem_1fr] sm:grid-cols-[7.5rem_1fr] items-baseline gap-3"><dt class="text-slate-400">Primary Stack:</dt><dd class="font-medium text-white">SQL · Python · Power BI · Tableau</dd></div>
-                  <div class="grid grid-cols-[6.75rem_1fr] sm:grid-cols-[7.5rem_1fr] items-baseline gap-3"><dt class="text-slate-400">MIS Automation:</dt><dd class="font-medium text-white">Power Query (M) · VBA · Apps Script</dd></div>
-                  <div class="grid grid-cols-[6.75rem_1fr] sm:grid-cols-[7.5rem_1fr] items-baseline gap-3"><dt class="text-slate-400">Location:</dt><dd class="font-medium text-white">Rewari, Haryana, India</dd></div>
-                </dl>
               </div>
             </div>
           </aside>
@@ -383,7 +736,7 @@
       <div>
         <div class="max-w-3xl mb-10 sm:mb-12 reveal">
           <p class="eyebrow">Why Hire Me</p>
-          <h2 id="why-title" class="text-[1.75rem] sm:text-4xl font-extrabold ink mt-3 tracking-tight" style="line-height:1.2">Reports that run themselves. <span class="bg-gradient-to-r from-sky-700 via-cyan-600 to-amber-600 dark:from-sky-300 dark:via-cyan-300 dark:to-amber-300 bg-clip-text text-transparent" style="padding-bottom:.12em;-webkit-box-decoration-break:clone;box-decoration-break:clone">Numbers you can trust.</span></h2>
+          <h2 id="why-title" class="h-anim text-[1.75rem] sm:text-4xl font-extrabold ink mt-3 tracking-tight" style="line-height:1.2">Reports that run themselves. <span class="title-grad">Numbers you can trust.</span></h2>
           <p class="text-base sm:text-lg muted mt-4 leading-relaxed">Six things I bring to your team from day one, each backed by a real case study.</p>
           <ul class="flex flex-wrap gap-2 mt-5" role="list" aria-label="Working style">
             <li class="badge tone-sky px-3 py-1 rounded-full text-xs font-semibold">Automation-first</li>
@@ -391,13 +744,14 @@
             <li class="badge tone-amber px-3 py-1 rounded-full text-xs font-semibold">Business-minded</li>
           </ul>
         </div>
+        
         <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" role="list">
           <li class="reveal card-elevated tone-sky rounded-2xl p-6 flex flex-col" style="--rd:0ms">
             <div class="flex items-center justify-between">
               <span class="badge w-11 h-11 rounded-xl flex items-center justify-center"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></span>
               <span class="mono text-xs font-bold faint" aria-hidden="true">01</span>
             </div>
-            <h3 class="text-lg font-bold ink mt-5 leading-snug">Reports that refresh themselves</h3>
+            <h3 class="h-anim text-lg font-bold ink mt-5 leading-snug">Reports that refresh themselves</h3>
             <p class="text-sm muted mt-2 leading-relaxed">Power Query, VBA and Apps Script replace copy-paste routines, so recurring MIS reports update instead of being rebuilt by hand.</p>
             <div class="mt-auto pt-5"><div class="border-t pt-4" style="border-color:var(--line)"><a href="#proj-1-title" class="inline-flex items-center gap-1.5 text-xs font-semibold tone-text hover:underline underline-offset-4">See the proof: Supply Chain case study <span aria-hidden="true">→</span></a></div></div>
           </li>
@@ -406,7 +760,7 @@
               <span class="badge w-11 h-11 rounded-xl flex items-center justify-center"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span>
               <span class="mono text-xs font-bold faint" aria-hidden="true">02</span>
             </div>
-            <h3 class="text-lg font-bold ink mt-5 leading-snug">Proof before promises</h3>
+            <h3 class="h-anim text-lg font-bold ink mt-5 leading-snug">Proof before promises</h3>
             <p class="text-sm muted mt-2 leading-relaxed">Every finding passes hypothesis tests and confidence intervals first. Projected savings stay labelled as projections until validated.</p>
             <div class="mt-auto pt-5"><div class="border-t pt-4" style="border-color:var(--line)"><a href="#proj-2-title" class="inline-flex items-center gap-1.5 text-xs font-semibold tone-text hover:underline underline-offset-4">See the proof: SaaS A/B case study <span aria-hidden="true">→</span></a></div></div>
           </li>
@@ -415,7 +769,7 @@
               <span class="badge w-11 h-11 rounded-xl flex items-center justify-center"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg></span>
               <span class="mono text-xs font-bold faint" aria-hidden="true">03</span>
             </div>
-            <h3 class="text-lg font-bold ink mt-5 leading-snug">I speak business, not just SQL</h3>
+            <h3 class="h-anim text-lg font-bold ink mt-5 leading-snug">I speak business, not just SQL</h3>
             <p class="text-sm muted mt-2 leading-relaxed">CAC-to-LTV, cost-vs.-SLA trade-offs, cohort retention and credit-risk tiers: the numbers managers actually act on.</p>
             <div class="mt-auto pt-5"><div class="border-t pt-4" style="border-color:var(--line)"><a href="#projects" class="inline-flex items-center gap-1.5 text-xs font-semibold tone-text hover:underline underline-offset-4">See the proof: Retail &amp; Fintech cases <span aria-hidden="true">→</span></a></div></div>
           </li>
@@ -424,7 +778,7 @@
               <span class="badge w-11 h-11 rounded-xl flex items-center justify-center"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3L3 8l9 5 9-5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5"/></svg></span>
               <span class="mono text-xs font-bold faint" aria-hidden="true">04</span>
             </div>
-            <h3 class="text-lg font-bold ink mt-5 leading-snug">Raw data to dashboard, solo</h3>
+            <h3 class="h-anim text-lg font-bold ink mt-5 leading-snug">Raw data to dashboard, solo</h3>
             <p class="text-sm muted mt-2 leading-relaxed">SQL and Python for extraction and cleaning, Power BI and Tableau for delivery. One person carries a request end to end.</p>
             <div class="mt-auto pt-5"><div class="border-t pt-4" style="border-color:var(--line)"><a href="#proj-3-title" class="inline-flex items-center gap-1.5 text-xs font-semibold tone-text hover:underline underline-offset-4">See the proof: Job Market pipeline <span aria-hidden="true">→</span></a></div></div>
           </li>
@@ -433,7 +787,7 @@
               <span class="badge w-11 h-11 rounded-xl flex items-center justify-center"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0zM2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg></span>
               <span class="mono text-xs font-bold faint" aria-hidden="true">05</span>
             </div>
-            <h3 class="text-lg font-bold ink mt-5 leading-snug">No black boxes</h3>
+            <h3 class="h-anim text-lg font-bold ink mt-5 leading-snug">No black boxes</h3>
             <p class="text-sm muted mt-2 leading-relaxed">Every dashboard states its scope, refresh limits and assumptions, so stakeholders know what the data can and cannot support.</p>
             <div class="mt-auto pt-5"><div class="border-t pt-4" style="border-color:var(--line)"><a href="#proj-3-title" class="inline-flex items-center gap-1.5 text-xs font-semibold tone-text hover:underline underline-offset-4">See the proof: Documented ETL scope <span aria-hidden="true">→</span></a></div></div>
           </li>
@@ -442,14 +796,42 @@
               <span class="badge w-11 h-11 rounded-xl flex items-center justify-center"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span>
               <span class="mono text-xs font-bold faint" aria-hidden="true">06</span>
             </div>
-            <h3 class="text-lg font-bold ink mt-5 leading-snug">Quick to ramp up anywhere</h3>
+            <h3 class="h-anim text-lg font-bold ink mt-5 leading-snug">Quick to ramp up anywhere</h3>
             <p class="text-sm muted mt-2 leading-relaxed">Supply chain, SaaS, retail and fintech work is already in my portfolio, so a new business area is familiar ground.</p>
             <div class="mt-auto pt-5"><div class="border-t pt-4" style="border-color:var(--line)"><a href="#projects" class="inline-flex items-center gap-1.5 text-xs font-semibold tone-text hover:underline underline-offset-4">See the proof: All five case studies <span aria-hidden="true">→</span></a></div></div>
           </li>
         </ul>
+        <!-- Animated Data Analytics Journey Video Reel -->
+      <figure class="reveal reel-frame rounded-2xl overflow-hidden mt-8 sm:mt-10" aria-label="Animated motion graphic of the 6-phase Google Data Analytics process: Ask, Prepare, Process, Analyze, Share, Act">
+        <div class="px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2.5 border-b" style="border-color:rgba(56,189,248,.16);background:rgba(12,22,41,.75)">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="relative flex h-2 w-2 shrink-0" aria-hidden="true"><span class="ping absolute inline-flex h-full w-full rounded-full bg-cyan-400"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-cyan-400"></span></span>
+            <span class="mono text-[11px] font-bold uppercase tracking-wider text-cyan-300 truncate">From Question to Decision · 6-Step Playbook</span>
+          </div>
+          <div class="flex items-center gap-1.5 flex-wrap" role="group" aria-label="Jump to analytics phase">
+            <button type="button" class="reel-stage-pill" data-reel-stage="0" aria-pressed="true">01 Ask</button>
+            <button type="button" class="reel-stage-pill" data-reel-stage="1" aria-pressed="false">02 Prepare</button>
+            <button type="button" class="reel-stage-pill" data-reel-stage="2" aria-pressed="false">03 Process</button>
+            <button type="button" class="reel-stage-pill" data-reel-stage="3" aria-pressed="false">04 Analyze</button>
+            <button type="button" class="reel-stage-pill" data-reel-stage="4" aria-pressed="false">05 Share</button>
+            <button type="button" class="reel-stage-pill" data-reel-stage="5" aria-pressed="false">06 Act</button>
+            <button id="reel-toggle" type="button" class="ml-1 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-800/90 text-slate-200 border border-slate-700 hover:border-cyan-400/60 hover:text-white transition-colors cursor-pointer" aria-pressed="false" aria-label="Pause animated data journey">
+              <svg id="reel-icon-pause" class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+              <svg id="reel-icon-play" class="hidden w-3 h-3" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              <span id="reel-toggle-label">Pause</span>
+            </button>
+          </div>
+        </div>
+        <div class="reel-canvas-wrap">
+          <canvas id="journey-canvas" class="block w-full h-full cursor-pointer"></canvas>
+        </div>
+        <div class="h-1 w-full bg-slate-900/90 overflow-hidden" aria-hidden="true">
+          <div id="reel-progress" class="h-full w-full origin-left bg-gradient-to-r from-sky-500 via-cyan-400 to-emerald-400" style="transform:scaleX(0)"></div>
+        </div>
+      </figure>
         <div class="reveal dark-panel mt-10 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 border" style="border-color:rgba(34,211,238,.22)">
           <div class="max-w-xl">
-            <h3 class="text-xl sm:text-2xl font-extrabold text-white" style="line-height:1.25">Your next analyst is one message away.</h3>
+            <h3 class="h-anim text-xl sm:text-2xl font-extrabold text-white" style="line-height:1.25">Your next analyst is one message away.</h3>
             <p class="text-sm sm:text-base text-slate-300 mt-2 leading-relaxed">Open to Data Analyst, Business Analyst and MIS / BI roles. Review my resume or drop me a note.</p>
           </div>
           <div class="flex flex-wrap gap-3 shrink-0">
@@ -466,8 +848,9 @@
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10 reveal">
           <div>
             <p class="eyebrow">Selected Case Studies</p>
-            <h2 id="projects-title" class="text-2xl sm:text-3xl font-extrabold ink mt-2 tracking-tight">Five end-to-end projects, from raw data to decision</h2>
+            <h2 id="projects-title" class="h-anim text-2xl sm:text-3xl font-extrabold ink mt-2 tracking-tight">Five end-to-end projects, from raw data to decision</h2>
             <p id="project-count" class="text-xs faint mt-2 font-medium" style="font-variant-numeric:tabular-nums" aria-live="polite">Showing 5 of 5 case studies</p>
+            <p class="text-xs faint mt-1">Animated graphics are illustrative concepts, not project data.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter projects by discipline">
 <button type="button" class="pill-tab" data-filter="all" aria-pressed="true">All (5)</button>
@@ -479,19 +862,32 @@
 
         <div class="space-y-8" id="flagship-list">
           <article class="reveal card-elevated project-card tone-sky rounded-2xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center" data-category="bi" aria-labelledby="proj-1-title">
+            <figure class="art lg:col-span-12" role="img" aria-label="Animated concept illustration: a logistics route network with one highlighted bottleneck hub">
+              <svg viewBox="0 0 400 120" class="w-full h-full" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+<g class="a-line" fill="none" stroke-width="1.6"><path class="dash-flow" d="M50 82 L130 36"/><path class="dash-flow" d="M130 36 L200 86"/><path class="dash-flow" d="M200 86 L280 40"/><path class="dash-flow" d="M200 86 L352 82"/><path class="dash-flow" d="M50 82 L200 86" opacity=".45"/></g>
+<g class="a-hub"><circle cx="50" cy="82" r="7"/><circle cx="130" cy="36" r="7"/><circle cx="280" cy="40" r="7"/><circle cx="352" cy="82" r="7"/></g>
+<circle class="a-pulse" cx="200" cy="86" r="10"/><circle cx="200" cy="86" r="8" fill="#f59e0b"/><circle cx="200" cy="86" r="3" fill="#fff"/>
+<circle class="pk" r="3.5" style="offset-path:path('M50 82 L130 36 L200 86 L280 40');animation-duration:5.5s"/>
+<circle class="pk" r="3.5" style="offset-path:path('M200 86 L352 82');animation-duration:4s;animation-delay:-1.5s"/>
+<circle class="pk" r="3.5" style="offset-path:path('M50 82 L200 86');animation-duration:6s;animation-delay:-3s"/></svg>
+            </figure>
+            
             <div class="lg:col-span-6 space-y-4">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="badge mono px-2.5 py-1 rounded-md text-xs font-bold uppercase tracking-wide">Flagship 01 · BI &amp; Operations</span>
                 <span class="text-xs font-medium faint">Excel Power Query · Pivot Tables · Tableau</span>
+                <span class="status-badge"><span class="status-dot" aria-hidden="true"></span>In Progress</span>
               </div>
-              <h3 id="proj-1-title" class="text-xl sm:text-2xl font-bold ink tracking-tight">Supply Chain &amp; Logistics Bottleneck Optimization</h3>
+              <h3 id="proj-1-title" class="h-anim text-xl sm:text-2xl font-bold ink tracking-tight">Supply Chain &amp; Logistics Bottleneck Optimization</h3>
+              <p class="text-sm font-semibold tone-text leading-snug">Finding which shipping hubs slow deliveries and drive up freight cost.</p>
               <p class="text-sm muted leading-relaxed"><strong class="ink">Problem:</strong> Fragmented carrier logs, dispatch schedules, and freight-rate tables prevented operations teams from seeing which shipping hubs were driving delivery delays and excess freight spend.</p>
               <ul class="space-y-2 text-sm muted list-disc pl-5 marker:text-[color:var(--tone)]">
-<li>Consolidated and cleaned carrier logs, dispatch schedules, and freight-rate tables in <strong class="ink">Excel Power Query</strong> into a unified reporting dataset.</li>
-<li>Developed a <strong class="ink">cost-vs.-SLA scenario model</strong> and an interactive <strong class="ink">Tableau route map</strong> to pinpoint hubs driving delivery delays.</li>
-<li>Evaluated carrier-reallocation options against on-time delivery and freight-cost targets.</li>
+<li><span class="plan-tag">Planned</span> Consolidate and clean carrier logs, dispatch schedules, and freight-rate tables in <strong class="ink">Excel Power Query</strong> into a unified reporting dataset.</li>
+<li><span class="plan-tag">Planned</span> Develop a <strong class="ink">cost-vs.-SLA scenario model</strong> and an interactive <strong class="ink">Tableau route map</strong> to pinpoint hubs driving delivery delays.</li>
+<li><span class="plan-tag">Planned</span> Evaluate carrier-reallocation options against on-time delivery and freight-cost targets.</li>
               </ul>
-              <p class="note p-3.5 text-sm ink"><strong>Outcome:</strong> Delivered a unified logistics reporting dataset and hub-level bottleneck model, with all carrier-reallocation service and cost-saving estimates <strong>treated strictly as projections prior to operational validation</strong>.</p>
+              <p class="note p-3.5 text-sm ink"><strong>Goal:</strong> A unified logistics reporting dataset and hub-level bottleneck model, with all carrier-reallocation service and cost-saving estimates <strong>treated strictly as projections prior to operational validation</strong>.</p>
+              <div class="pt-1"><a class="repo-btn" href="https://github.com/sharma609406-cloud/supply-chain-logistics-analysis" target="_blank" rel="noopener noreferrer" data-repo="supply-chain-logistics-analysis" aria-label="View Supply Chain and Logistics Bottleneck Optimization project on GitHub (opens in a new tab)"><svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg><span>View Project on GitHub</span><svg class="repo-arrow w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8"/></svg></a></div>
             </div>
             <div class="visual lg:col-span-6 well p-5 space-y-4">
 <div class="flex items-center justify-between gap-2 flex-wrap">
@@ -543,21 +939,71 @@
                 </div>
               </div>
             </div>
+            <div class="lg:col-span-12 pv-wrap space-y-3">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <span class="text-xs font-bold ink">Project Preview</span>
+                  <span class="mono text-[10px] font-semibold uppercase tracking-wider faint">Project Screens</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                  <div class="pv-card">
+                    <div class="pv-screen"><div class="pv-code"><span class="accent font-bold">let</span>
+  Logs = Csv.Document(Carrier_Logs),
+  Merged = Table.NestedJoin(Logs,
+    {"Hub_ID"}, Freight_Rates, {"Hub_ID"}),
+  Clean = Table.RemoveNulls(Merged)
+<span class="accent font-bold">in</span> Clean</div></div>
+                    <div class="pv-cap">01 · Power Query Merge</div>
+                  </div>
+                  <div class="pv-card">
+                    <div class="pv-screen"><div class="pv-tbl-wrap"><table class="pv-tbl" aria-label="Sample hub delay matrix">
+<thead><tr><th>Hub</th><th>On-Time</th><th>Delay</th></tr></thead>
+<tbody>
+<tr><td>North Hub</td><td>94.2%</td><td>0.4d</td></tr>
+<tr><td class="text-amber-600 dark:text-amber-400 font-bold">West Hub</td><td class="text-amber-600 dark:text-amber-400 font-bold">71.8%</td><td class="text-amber-600 dark:text-amber-400 font-bold">2.9d</td></tr>
+<tr><td>South Hub</td><td>91.5%</td><td>0.7d</td></tr>
+</tbody></table></div></div>
+                    <div class="pv-cap">02 · Hub Delay Matrix</div>
+                  </div>
+                  <div class="pv-card sm:col-span-2 lg:col-span-1">
+                    <div class="pv-screen"><div class="flex items-center justify-between gap-2 text-[10px] mono faint mb-1"><span>ROUTE BOTTLENECK &amp; COST-VS-SLA</span><span class="text-sky-600 dark:text-cyan-400 font-bold">Pre-Validation Model</span></div>
+<div class="grid grid-cols-3 gap-2 text-center">
+  <div class="box p-2"><div class="text-[10px] faint">Target SLA</div><div class="text-xs font-extrabold ink">95.0%</div></div>
+  <div class="box p-2"><div class="text-[10px] faint">Bottleneck</div><div class="text-xs font-extrabold text-amber-600 dark:text-amber-400">West Hub</div></div>
+  <div class="box p-2"><div class="text-[10px] faint">Reallocation</div><div class="text-xs font-extrabold accent">Scenario Sim</div></div>
+</div></div>
+                    <div class="pv-cap">03 · Tableau Route &amp; SLA Scenario View</div>
+                  </div>
+                </div>
+              </div>
           </article>
           <article class="reveal card-elevated project-card tone-cyan rounded-2xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center" data-category="ba" aria-labelledby="proj-2-title">
+            <figure class="art lg:col-span-12" role="img" aria-label="Animated concept illustration: a conversion funnel with users moving through stages and an A/B comparison">
+              <svg viewBox="0 0 400 120" class="w-full h-full" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+<polygon class="a-fill" opacity=".16" points="60,8 340,8 310,42 90,42"/>
+<polygon class="a-fill" opacity=".28" points="92,46 308,46 278,80 122,80"/>
+<polygon class="a-fill" opacity=".5" points="124,84 276,84 252,112 148,112"/>
+<circle class="a-fill drop" r="2.6" cx="120" cy="14" style="animation-delay:0.0s;animation-duration:3.2s"/><circle class="a-fill drop" r="2.6" cx="150" cy="14" style="animation-delay:-1.1s;animation-duration:3.6s"/><circle class="a-fill drop" r="2.6" cx="180" cy="14" style="animation-delay:-2.0s;animation-duration:3.0s"/><circle class="a-fill drop" r="2.6" cx="205" cy="14" style="animation-delay:-0.6s;animation-duration:3.4s"/><circle class="a-fill drop" r="2.6" cx="230" cy="14" style="animation-delay:-1.6s;animation-duration:3.8s"/><circle class="a-fill drop" r="2.6" cx="260" cy="14" style="animation-delay:-2.6s;animation-duration:3.1s"/><circle class="a-fill drop" r="2.6" cx="165" cy="14" style="animation-delay:-2.9s;animation-duration:3.5s"/><circle class="a-fill drop" r="2.6" cx="245" cy="14" style="animation-delay:-0.2s;animation-duration:3.3s"/>
+<g class="a-line" fill="none" stroke-width="1.6"><path d="M352 20 v0" /></g>
+<g class="a-soft-bars"><rect class="bar" x="318" y="92" width="10" height="20" rx="2"/><rect class="bar" x="334" y="78" width="10" height="34" rx="2" style="animation-delay:.3s"/><rect class="bar" x="350" y="62" width="10" height="50" rx="2" style="animation-delay:.6s"/></g>
+<g class="a-ci" stroke-linecap="round" stroke-width="2.4"><line x1="30" y1="40" x2="70" y2="40" stroke="#94a3b8"/><line class="ci-move" x1="36" y1="62" x2="76" y2="62"/></g></svg>
+            </figure>
+            
             <div class="lg:col-span-6 space-y-4">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="badge mono px-2.5 py-1 rounded-md text-xs font-bold uppercase tracking-wide">Flagship 02 · Business Analysis</span>
                 <span class="text-xs font-medium faint">SQL · Python (SciPy) · Power BI</span>
+                <span class="status-badge"><span class="status-dot" aria-hidden="true"></span>In Progress</span>
               </div>
-              <h3 id="proj-2-title" class="text-xl sm:text-2xl font-bold ink tracking-tight">SaaS Funnel Conversion &amp; A/B Experimentation</h3>
+              <h3 id="proj-2-title" class="h-anim text-xl sm:text-2xl font-bold ink tracking-tight">SaaS Funnel Conversion &amp; A/B Experimentation</h3>
+              <p class="text-sm font-semibold tone-text leading-snug">Telling real conversion wins apart from random noise.</p>
               <p class="text-sm muted leading-relaxed"><strong class="ink">Problem:</strong> Without stage-level funnel tracking or statistical testing, SaaS growth teams risked scaling onboarding changes and acquisition channels based on noisy conversion fluctuations.</p>
               <ul class="space-y-2 text-sm muted list-disc pl-5 marker:text-[color:var(--tone)]">
-<li>Constructed a <strong class="ink">multi-stage conversion funnel in SQL</strong> tracking user progression from acquisition and trial activation through paid conversion.</li>
-<li>Evaluated an onboarding <strong class="ink">A/B test in Python (SciPy)</strong> using p-values and confidence intervals to test statistical significance.</li>
-<li>Built a <strong class="ink">CAC-to-LTV and channel-performance report in Power BI</strong> to guide acquisition and budget allocation.</li>
+<li><span class="plan-tag">Planned</span> Construct a <strong class="ink">multi-stage conversion funnel in SQL</strong> tracking user progression from acquisition and trial activation through paid conversion.</li>
+<li><span class="plan-tag">Planned</span> Evaluate an onboarding <strong class="ink">A/B test in Python (SciPy)</strong> using p-values and confidence intervals to test statistical significance.</li>
+<li><span class="plan-tag">Planned</span> Build a <strong class="ink">CAC-to-LTV and channel-performance report in Power BI</strong> to guide acquisition and budget allocation.</li>
               </ul>
-              <p class="note p-3.5 text-sm ink"><strong>Outcome:</strong> Established a <strong>statistically validated experimentation workflow and CAC-to-LTV Power BI reporting layer</strong> for data-backed acquisition and onboarding decisions.</p>
+              <p class="note p-3.5 text-sm ink"><strong>Goal:</strong> A <strong>statistically validated experimentation workflow and CAC-to-LTV Power BI reporting layer</strong> for data-backed acquisition and onboarding decisions.</p>
+              <div class="pt-1"><a class="repo-btn" href="https://github.com/sharma609406-cloud/saas-funnel-ab-testing-analysis" target="_blank" rel="noopener noreferrer" data-repo="saas-funnel-ab-testing-analysis" aria-label="View SaaS Funnel Conversion and A/B Experimentation project on GitHub (opens in a new tab)"><svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg><span>View Project on GitHub</span><svg class="repo-arrow w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8"/></svg></a></div>
             </div>
             <div class="visual lg:col-span-6 well p-5 space-y-4">
 <div class="flex items-center justify-between gap-2 flex-wrap">
@@ -597,26 +1043,72 @@
                 </div>
               </div>
             </div>
+            <div class="lg:col-span-12 pv-wrap space-y-3">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <span class="text-xs font-bold ink">Project Preview</span>
+                  <span class="mono text-[10px] font-semibold uppercase tracking-wider faint">Project Screens</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                  <div class="pv-card">
+                    <div class="pv-screen"><div class="pv-code"><span class="accent font-bold">WITH</span> funnel <span class="accent font-bold">AS</span> (
+  <span class="accent font-bold">SELECT</span> user_id,
+    MAX(trial_dt) <span class="accent font-bold">AS</span> activated,
+    MAX(paid_dt)  <span class="accent font-bold">AS</span> converted
+  <span class="accent font-bold">FROM</span> events <span class="accent font-bold">GROUP BY</span> 1
+)</div></div>
+                    <div class="pv-cap">01 · SQL Funnel Query</div>
+                  </div>
+                  <div class="pv-card">
+                    <div class="pv-screen"><div class="pv-code">ttest_ind(control, variant)
+Control Conv : 12.4%
+Variant Conv : <span class="accent font-bold">15.8%</span>
+p-value      : <span class="text-emerald-600 dark:text-emerald-400 font-bold">0.014 (&lt;0.05)</span></div></div>
+                    <div class="pv-cap">02 · SciPy A/B Test Output</div>
+                  </div>
+                  <div class="pv-card sm:col-span-2 lg:col-span-1">
+                    <div class="pv-screen"><div class="flex items-center justify-between gap-2 text-[10px] mono faint mb-1"><span>SAAS UNIT ECONOMICS (ILLUSTRATIVE)</span><span class="accent font-bold">Power BI Layer</span></div>
+<div class="space-y-1.5 text-[11px]">
+  <div class="flex items-center gap-2"><span class="w-16 faint mono">Organic</span><div class="flex-1 h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden"><div class="h-full bg-cyan-500 rounded-full" style="width:82%"></div></div><span class="mono font-bold ink w-10 text-right">4.2x</span></div>
+  <div class="flex items-center gap-2"><span class="w-16 faint mono">Paid Search</span><div class="flex-1 h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden"><div class="h-full bg-sky-600 rounded-full" style="width:64%"></div></div><span class="mono font-bold ink w-10 text-right">3.1x</span></div>
+  <div class="flex items-center gap-2"><span class="w-16 faint mono">Social</span><div class="flex-1 h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden"><div class="h-full bg-amber-500 rounded-full" style="width:45%"></div></div><span class="mono font-bold ink w-10 text-right">1.9x</span></div>
+</div></div>
+                    <div class="pv-cap">03 · Power BI CAC-to-LTV &amp; Channel Attribution</div>
+                  </div>
+                </div>
+              </div>
           </article>
           <article class="reveal card-elevated project-card tone-amber rounded-2xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center" data-category="de" aria-labelledby="proj-3-title">
+            <figure class="art lg:col-span-12" role="img" aria-label="Animated concept illustration: a data pipeline moving from a database through transformation to a dashboard">
+              <svg viewBox="0 0 400 120" class="w-full h-full" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+<g class="a-line" fill="none" stroke-width="1.8"><path class="dash-flow" d="M84 62 H160"/><path class="dash-flow" d="M240 62 H300"/></g>
+<g class="a-db"><ellipse cx="60" cy="40" rx="24" ry="8"/><path d="M36 40 v32 a24 8 0 0 0 48 0 v-32"/><ellipse cx="60" cy="72" rx="24" ry="8" class="a-db-bot"/></g>
+<g><rect class="a-box" x="160" y="38" width="80" height="48" rx="10"/><circle class="spin" cx="200" cy="62" r="14" fill="none" stroke-width="2.4" stroke-dasharray="6 6"/><circle cx="200" cy="62" r="4" class="a-fill"/></g>
+<g><rect class="a-box" x="300" y="24" width="68" height="74" rx="8"/><rect class="bar" x="312" y="68" width="10" height="20" rx="2"/><rect class="bar" x="327" y="54" width="10" height="34" rx="2" style="animation-delay:.25s"/><rect class="bar" x="342" y="40" width="10" height="48" rx="2" style="animation-delay:.5s"/></g>
+<circle class="pk" r="3.5" style="offset-path:path('M84 62 H160');animation-duration:2.6s"/>
+<circle class="pk" r="3.5" style="offset-path:path('M240 62 H300');animation-duration:2.6s;animation-delay:-1.3s"/></svg>
+            </figure>
+            
             <div class="lg:col-span-6 space-y-4">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="badge mono px-2.5 py-1 rounded-md text-xs font-bold uppercase tracking-wide">Flagship 03 · Data Engineering</span>
                 <span class="text-xs font-medium faint">Python · SQLite · Power BI</span>
+                <span class="status-badge"><span class="status-dot" aria-hidden="true"></span>In Progress</span>
               </div>
-              <h3 id="proj-3-title" class="text-xl sm:text-2xl font-bold ink tracking-tight">Live Job Market Intelligence Pipeline</h3>
+              <h3 id="proj-3-title" class="h-anim text-xl sm:text-2xl font-bold ink tracking-tight">Live Job Market Intelligence Pipeline</h3>
+              <p class="text-sm font-semibold tone-text leading-snug">Turning scattered job listings into a clear skills map.</p>
               <p class="text-sm muted leading-relaxed"><strong class="ink">Problem:</strong> Public job boards scatter skill requirements, experience bands, and regional pay signals across inconsistent listings, making market benchmarking manual and error-prone.</p>
               <ul class="space-y-2 text-sm muted list-disc pl-5 marker:text-[color:var(--tone)]">
-<li>Built an automated <strong class="ink">Python and SQLite ETL workflow</strong> to gather, deduplicate, and standardize publicly accessible Data Analyst job listings within source terms and access limits.</li>
-<li>Analyzed <strong class="ink">skill frequency, experience requirements, and regional pay data</strong> to identify recurring role requirements and tool pairings.</li>
-<li>Published an <strong class="ink">interactive Power BI portfolio dashboard</strong> with data-collection scope and refresh limitations clearly documented.</li>
+<li><span class="plan-tag">Planned</span> Build an automated <strong class="ink">Python and SQLite ETL workflow</strong> to gather, deduplicate, and standardize publicly accessible Data Analyst job listings within source terms and access limits.</li>
+<li><span class="plan-tag">Planned</span> Analyze <strong class="ink">skill frequency, experience requirements, and regional pay data</strong> to identify recurring role requirements and tool pairings.</li>
+<li><span class="plan-tag">Planned</span> Publish an <strong class="ink">interactive Power BI portfolio dashboard</strong> with data-collection scope and refresh limitations clearly documented.</li>
               </ul>
-              <p class="note p-3.5 text-sm ink"><strong>Outcome:</strong> Shipped a <strong>reproducible SQLite market repository and interactive Power BI dashboard</strong> that surfaces high-frequency tool pairings with transparent scope governance.</p>
+              <p class="note p-3.5 text-sm ink"><strong>Goal:</strong> A <strong>reproducible SQLite market repository and interactive Power BI dashboard</strong> that surfaces high-frequency tool pairings with transparent scope governance.</p>
+              <div class="pt-1"><a class="repo-btn" href="https://github.com/sharma609406-cloud/job-market-intelligence-pipeline" target="_blank" rel="noopener noreferrer" data-repo="job-market-intelligence-pipeline" aria-label="View Live Job Market Intelligence Pipeline project on GitHub (opens in a new tab)"><svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg><span>View Project on GitHub</span><svg class="repo-arrow w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8"/></svg></a></div>
             </div>
             <div class="visual lg:col-span-6 well p-5 space-y-4">
 <div class="flex items-center justify-between gap-2 flex-wrap">
                 <span class="mono text-[11px] font-bold uppercase tracking-wider faint">Visual breakdown</span>
-                <span class="badge px-2 py-0.5 rounded text-[11px] font-semibold whitespace-nowrap">Documented ETL scope</span>
+                <span class="badge px-2 py-0.5 rounded text-[11px] font-semibold whitespace-nowrap">Planned ETL scope</span>
               </div>
               <div class="box p-4 space-y-3">
                 <p class="text-xs font-semibold ink">3-stage automated pipeline</p>
@@ -629,32 +1121,152 @@
                   <line x1="48" y1="8" x2="252" y2="8" stroke="#06b6d4" stroke-width="2" class="dash-flow"/>
                   <circle cx="48" cy="8" r="3" fill="#64748b"/><circle cx="150" cy="8" r="3" fill="#22d3ee"/><circle cx="252" cy="8" r="3" fill="#f59e0b"/>
                 </svg>
-                <p class="text-[11px] faint border-t pt-2" style="border-color:var(--line)">Governance note: data-collection scope, access limits, and refresh cadence are documented on the dashboard.</p>
+                <p class="text-[11px] faint border-t pt-2" style="border-color:var(--line)">Planned governance note: data-collection scope, access limits, and refresh cadence will be documented with the dashboard.</p>
               </div>
             </div>
+            <div class="lg:col-span-12 pv-wrap space-y-3">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <span class="text-xs font-bold ink">Project Preview</span>
+                  <span class="mono text-[10px] font-semibold uppercase tracking-wider faint">Project Screens</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                  <div class="pv-card">
+                    <div class="pv-screen"><div class="pv-code"><span class="accent font-bold">def</span> run_etl(listings):
+  clean = dedupe_by_hash(listings)
+  tags = extract_skills(clean)
+  load_sqlite(<span class="text-amber-600 dark:text-amber-400">"jobs.db"</span>, tags)</div></div>
+                    <div class="pv-cap">01 · Python ETL Script</div>
+                  </div>
+                  <div class="pv-card">
+                    <div class="pv-screen"><div class="pv-tbl-wrap"><table class="pv-tbl" aria-label="Sample SQLite job listings table">
+<thead><tr><th>Role</th><th>Skills</th><th>Exp</th></tr></thead>
+<tbody>
+<tr><td>Data Analyst</td><td>SQL, BI</td><td>1-3y</td></tr>
+<tr><td>BI Analyst</td><td>DAX, Py</td><td>2-4y</td></tr>
+<tr><td>MIS Analyst</td><td>PQ, VBA</td><td>0-2y</td></tr>
+</tbody></table></div></div>
+                    <div class="pv-cap">02 · SQLite Normalized Table</div>
+                  </div>
+                  <div class="pv-card sm:col-span-2 lg:col-span-1">
+                    <div class="pv-screen"><div class="flex items-center justify-between gap-2 text-[10px] mono faint mb-1"><span>RECURRING TOOL PAIRINGS</span><span class="text-amber-600 dark:text-amber-400 font-bold">Scope Governed</span></div>
+<div class="space-y-1.5 text-[11px]">
+  <div class="flex items-center gap-2"><span class="w-24 faint mono">SQL + Power BI</span><div class="flex-1 h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden"><div class="h-full bg-amber-500 rounded-full" style="width:88%"></div></div><span class="mono font-bold ink w-8 text-right">High</span></div>
+  <div class="flex items-center gap-2"><span class="w-24 faint mono">Python + SQL</span><div class="flex-1 h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden"><div class="h-full bg-sky-600 rounded-full" style="width:74%"></div></div><span class="mono font-bold ink w-8 text-right">Core</span></div>
+  <div class="flex items-center gap-2"><span class="w-24 faint mono">Excel + PQ</span><div class="flex-1 h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden"><div class="h-full bg-cyan-500 rounded-full" style="width:68%"></div></div><span class="mono font-bold ink w-8 text-right">MIS</span></div>
+</div></div>
+                    <div class="pv-cap">03 · Power BI Skills Demand &amp; Tool Pairings</div>
+                  </div>
+                </div>
+              </div>
           </article>
         </div>
 
         <div class="mt-14 pt-10 border-t" style="border-color:var(--line)">
-          <h3 class="text-lg font-bold ink mb-5 reveal">Additional domain case studies</h3>
+          <h3 class="h-anim text-lg font-bold ink mb-5 reveal">Additional domain case studies</h3>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <article class="reveal card-elevated project-card tone-sky rounded-2xl p-6 flex flex-col gap-4" data-category="bi ba" style="--rd:0ms" aria-labelledby="proj-4-title">
+            <figure class="art" role="img" aria-label="Animated concept illustration: a cohort retention heatmap that fades over time">
+              <svg viewBox="0 0 400 120" class="w-full h-full" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><rect class="cell" x="32" y="6" width="24" height="18" rx="3" style="--o:1.00;animation-delay:0.00s"/><rect class="cell" x="60" y="6" width="24" height="18" rx="3" style="--o:0.93;animation-delay:0.14s"/><rect class="cell" x="88" y="6" width="24" height="18" rx="3" style="--o:0.85;animation-delay:0.28s"/><rect class="cell" x="116" y="6" width="24" height="18" rx="3" style="--o:0.78;animation-delay:0.42s"/><rect class="cell" x="144" y="6" width="24" height="18" rx="3" style="--o:0.70;animation-delay:0.56s"/><rect class="cell" x="172" y="6" width="24" height="18" rx="3" style="--o:0.62;animation-delay:0.70s"/><rect class="cell" x="200" y="6" width="24" height="18" rx="3" style="--o:0.55;animation-delay:0.84s"/><rect class="cell" x="228" y="6" width="24" height="18" rx="3" style="--o:0.47;animation-delay:0.98s"/><rect class="cell" x="256" y="6" width="24" height="18" rx="3" style="--o:0.40;animation-delay:1.12s"/><rect class="cell" x="284" y="6" width="24" height="18" rx="3" style="--o:0.33;animation-delay:1.26s"/><rect class="cell" x="312" y="6" width="24" height="18" rx="3" style="--o:0.25;animation-delay:1.40s"/><rect class="cell" x="340" y="6" width="24" height="18" rx="3" style="--o:0.18;animation-delay:1.54s"/><rect class="cell" x="32" y="28" width="24" height="18" rx="3" style="--o:0.98;animation-delay:0.14s"/><rect class="cell" x="60" y="28" width="24" height="18" rx="3" style="--o:0.91;animation-delay:0.28s"/><rect class="cell" x="88" y="28" width="24" height="18" rx="3" style="--o:0.83;animation-delay:0.42s"/><rect class="cell" x="116" y="28" width="24" height="18" rx="3" style="--o:0.76;animation-delay:0.56s"/><rect class="cell" x="144" y="28" width="24" height="18" rx="3" style="--o:0.68;animation-delay:0.70s"/><rect class="cell" x="172" y="28" width="24" height="18" rx="3" style="--o:0.60;animation-delay:0.84s"/><rect class="cell" x="200" y="28" width="24" height="18" rx="3" style="--o:0.53;animation-delay:0.98s"/><rect class="cell" x="228" y="28" width="24" height="18" rx="3" style="--o:0.45;animation-delay:1.12s"/><rect class="cell" x="256" y="28" width="24" height="18" rx="3" style="--o:0.38;animation-delay:1.26s"/><rect class="cell" x="284" y="28" width="24" height="18" rx="3" style="--o:0.31;animation-delay:1.40s"/><rect class="cell" x="32" y="50" width="24" height="18" rx="3" style="--o:0.96;animation-delay:0.28s"/><rect class="cell" x="60" y="50" width="24" height="18" rx="3" style="--o:0.89;animation-delay:0.42s"/><rect class="cell" x="88" y="50" width="24" height="18" rx="3" style="--o:0.81;animation-delay:0.56s"/><rect class="cell" x="116" y="50" width="24" height="18" rx="3" style="--o:0.73;animation-delay:0.70s"/><rect class="cell" x="144" y="50" width="24" height="18" rx="3" style="--o:0.66;animation-delay:0.84s"/><rect class="cell" x="172" y="50" width="24" height="18" rx="3" style="--o:0.58;animation-delay:0.98s"/><rect class="cell" x="200" y="50" width="24" height="18" rx="3" style="--o:0.51;animation-delay:1.12s"/><rect class="cell" x="228" y="50" width="24" height="18" rx="3" style="--o:0.43;animation-delay:1.26s"/><rect class="cell" x="32" y="72" width="24" height="18" rx="3" style="--o:0.94;animation-delay:0.42s"/><rect class="cell" x="60" y="72" width="24" height="18" rx="3" style="--o:0.86;animation-delay:0.56s"/><rect class="cell" x="88" y="72" width="24" height="18" rx="3" style="--o:0.79;animation-delay:0.70s"/><rect class="cell" x="116" y="72" width="24" height="18" rx="3" style="--o:0.72;animation-delay:0.84s"/><rect class="cell" x="144" y="72" width="24" height="18" rx="3" style="--o:0.64;animation-delay:0.98s"/><rect class="cell" x="172" y="72" width="24" height="18" rx="3" style="--o:0.56;animation-delay:1.12s"/><rect class="cell" x="32" y="94" width="24" height="18" rx="3" style="--o:0.92;animation-delay:0.56s"/><rect class="cell" x="60" y="94" width="24" height="18" rx="3" style="--o:0.85;animation-delay:0.70s"/><rect class="cell" x="88" y="94" width="24" height="18" rx="3" style="--o:0.77;animation-delay:0.84s"/><rect class="cell" x="116" y="94" width="24" height="18" rx="3" style="--o:0.70;animation-delay:0.98s"/></svg>
+            </figure>
+            
               <div class="flex items-center justify-between gap-2">
                 <span class="pill mono !font-bold !text-slate-700 dark:!text-slate-200">MySQL · Power BI</span>
-                <span class="text-xs font-semibold tone-text">Retail &amp; Retention</span>
+                <span class="flex items-center gap-2 flex-wrap justify-end"><span class="status-badge"><span class="status-dot" aria-hidden="true"></span>In Progress</span><span class="text-xs font-semibold tone-text">Retail &amp; Retention</span></span>
               </div>
-              <h4 id="proj-4-title" class="text-lg font-bold ink">Retail Customer Retention &amp; Cohort Analysis</h4>
-              <p class="text-sm muted leading-relaxed">Designed end-to-end RFM segmentation and 12-month cohort retention analysis in MySQL using CTEs, window functions, and joins. Built an interactive Power BI dashboard tracking repeat-purchase behavior and churn, framing win-back strategies as hypotheses to test against actual results.</p>
-              <div class="mt-auto pt-3 border-t flex items-center justify-between gap-3 text-[11px] faint" style="border-color:var(--line)"><span>Visual: cohort heatmap (illustrative)</span><div class="grid grid-cols-6 gap-1 shrink-0" aria-hidden="true"><span class="w-4 h-3 rounded-sm bg-sky-800 transition-opacity duration-200 hover:opacity-70"></span><span class="w-4 h-3 rounded-sm bg-sky-600 transition-opacity duration-200 hover:opacity-70"></span><span class="w-4 h-3 rounded-sm bg-cyan-400 transition-opacity duration-200 hover:opacity-70"></span><span class="w-4 h-3 rounded-sm bg-cyan-200 transition-opacity duration-200 hover:opacity-70"></span><span class="w-4 h-3 rounded-sm bg-sky-700 transition-opacity duration-200 hover:opacity-70"></span><span class="w-4 h-3 rounded-sm bg-cyan-500 transition-opacity duration-200 hover:opacity-70"></span><span class="w-4 h-3 rounded-sm bg-cyan-300 transition-opacity duration-200 hover:opacity-70"></span><span class="w-4 h-3 rounded-sm bg-sky-100 transition-opacity duration-200 hover:opacity-70"></span><span class="w-4 h-3 rounded-sm bg-sky-500 transition-opacity duration-200 hover:opacity-70"></span><span class="w-4 h-3 rounded-sm bg-cyan-600 transition-opacity duration-200 hover:opacity-70"></span><span class="w-4 h-3 rounded-sm bg-sky-300 transition-opacity duration-200 hover:opacity-70"></span><span class="w-4 h-3 rounded-sm bg-cyan-100 transition-opacity duration-200 hover:opacity-70"></span></div></div>
+              <h4 id="proj-4-title" class="h-anim text-lg font-bold ink">Retail Customer Retention &amp; Cohort Analysis</h4>
+              <p class="text-sm font-semibold tone-text leading-snug">Seeing who comes back, who leaves, and when.</p>
+              <p class="text-sm muted leading-relaxed">Planned end-to-end RFM segmentation and 12-month cohort retention analysis in MySQL using CTEs, window functions, and joins, with an interactive Power BI dashboard for repeat-purchase behavior and churn. Win-back strategies will be framed as hypotheses to test against actual results.</p>
+              <div class="pv-wrap space-y-3">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <span class="text-xs font-bold ink">Project Preview</span>
+                  <span class="mono text-[10px] font-semibold uppercase tracking-wider faint">Project Screens</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div class="pv-card">
+                    <div class="pv-screen"><div class="pv-code"><span class="accent font-bold">SELECT</span> customer_id,
+  MIN(order_month) <span class="accent font-bold">OVER</span>(
+    <span class="accent font-bold">PARTITION BY</span> customer_id
+  ) <span class="accent font-bold">AS</span> cohort_month
+<span class="accent font-bold">FROM</span> retail_orders;</div></div>
+                    <div class="pv-cap">01 · MySQL Cohort CTE</div>
+                  </div>
+                  <div class="pv-card">
+                    <div class="pv-screen"><div class="pv-tbl-wrap"><table class="pv-tbl" aria-label="Sample RFM segment table">
+<thead><tr><th>Segment</th><th>R·F·M</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td class="accent font-bold">Champions</td><td>5·5·5</td><td>VIP</td></tr>
+<tr><td>Loyal</td><td>4·4·4</td><td>Upsell</td></tr>
+<tr><td class="text-amber-600 dark:text-amber-400">At Risk</td><td>2·3·3</td><td>Test</td></tr>
+</tbody></table></div></div>
+                    <div class="pv-cap">02 · RFM Segment Table</div>
+                  </div>
+                  <div class="pv-card sm:col-span-2">
+                    <div class="pv-screen pv-screen-wide"><div class="flex items-center justify-between gap-2 text-[10px] mono faint mb-1.5"><span>COHORT RETENTION % (ILLUSTRATIVE)</span><span class="accent font-bold">MySQL → Power BI</span></div>
+<div class="pv-tbl-wrap"><table class="pv-tbl text-center" aria-label="Illustrative cohort retention matrix">
+<thead><tr><th class="!text-left">Cohort</th><th>M0</th><th>M1</th><th>M2</th><th>M3</th><th>M6</th></tr></thead>
+<tbody>
+<tr><td class="!text-left font-semibold">Jan</td><td class="bg-sky-700 text-white rounded-sm">100%</td><td class="bg-sky-600/80 text-white">64%</td><td class="bg-sky-100 text-sky-900 dark:bg-sky-800/70 dark:text-sky-100 font-semibold">51%</td><td>42%</td><td>31%</td></tr>
+<tr><td class="!text-left font-semibold">Feb</td><td class="bg-sky-700 text-white rounded-sm">100%</td><td class="bg-sky-600/80 text-white">68%</td><td class="bg-sky-100 text-sky-900 dark:bg-sky-800/70 dark:text-sky-100 font-semibold">54%</td><td>45%</td><td>—</td></tr>
+</tbody></table></div></div>
+                    <div class="pv-cap">03 · 12-Month Cohort Retention Matrix</div>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-auto pt-1"><a class="repo-btn" href="https://github.com/sharma609406-cloud/retail-customer-retention-analysis" target="_blank" rel="noopener noreferrer" data-repo="retail-customer-retention-analysis" aria-label="View Retail Customer Retention and Cohort Analysis project on GitHub (opens in a new tab)"><svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg><span>View Project on GitHub</span><svg class="repo-arrow w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8"/></svg></a></div>
+              <div class="pt-3 border-t flex items-center justify-between gap-3 text-[11px] faint" style="border-color:var(--line)"><span>Visual: cohort heatmap (illustrative)</span><div class="grid grid-cols-6 gap-1 shrink-0" aria-hidden="true"><span class="w-4 h-3 rounded-sm bg-sky-800 transition-opacity duration-200 hover:opacity-70"></span><span class="w-4 h-3 rounded-sm bg-sky-600 transition-opacity duration-200 hover:opacity-70"></span><span class="w-4 h-3 rounded-sm bg-cyan-400 transition-opacity duration-200 hover:opacity-70"></span><span class="w-4 h-3 rounded-sm bg-cyan-200 transition-opacity duration-200 hover:opacity-70"></span><span class="w-4 h-3 rounded-sm bg-sky-700 transition-opacity duration-200 hover:opacity-70"></span><span class="w-4 h-3 rounded-sm bg-cyan-500 transition-opacity duration-200 hover:opacity-70"></span><span class="w-4 h-3 rounded-sm bg-cyan-300 transition-opacity duration-200 hover:opacity-70"></span><span class="w-4 h-3 rounded-sm bg-sky-100 transition-opacity duration-200 hover:opacity-70"></span><span class="w-4 h-3 rounded-sm bg-sky-500 transition-opacity duration-200 hover:opacity-70"></span><span class="w-4 h-3 rounded-sm bg-cyan-600 transition-opacity duration-200 hover:opacity-70"></span><span class="w-4 h-3 rounded-sm bg-sky-300 transition-opacity duration-200 hover:opacity-70"></span><span class="w-4 h-3 rounded-sm bg-cyan-100 transition-opacity duration-200 hover:opacity-70"></span></div></div>
             </article>
             <article class="reveal card-elevated project-card tone-amber rounded-2xl p-6 flex flex-col gap-4" data-category="de ba" style="--rd:70ms" aria-labelledby="proj-5-title">
+            <figure class="art" role="img" aria-label="Animated concept illustration: risk tier bars and a credit-risk gauge">
+              <svg viewBox="0 0 400 120" class="w-full h-full" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+<g class="a-fill-g"><rect class="grow" x="50" y="82" width="34" height="30" rx="4" style="--c:#06b6d4"/><rect class="grow" x="96" y="60" width="34" height="52" rx="4" style="--c:#f59e0b;animation-delay:.25s"/><rect class="grow" x="142" y="34" width="34" height="78" rx="4" style="--c:#0369a1;animation-delay:.5s"/></g>
+<line x1="38" y1="112" x2="190" y2="112" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+<g fill="none" stroke-width="10" stroke-linecap="butt"><path d="M236 104 A64 64 0 0 1 258 56" stroke="#06b6d4"/><path d="M258 56 A64 64 0 0 1 320 40" stroke="#f59e0b" transform="translate(0 0)"/><path d="M320 40 A64 64 0 0 1 364 104" stroke="#0369a1"/></g>
+<g style="transform-origin:300px 104px;transform-box:view-box" class="needle"><line x1="300" y1="104" x2="300" y2="56" class="a-needle" stroke-width="3" stroke-linecap="round"/></g><circle cx="300" cy="104" r="6" class="a-fill"/></svg>
+            </figure>
+            
               <div class="flex items-center justify-between gap-2">
                 <span class="pill mono !font-bold !text-slate-700 dark:!text-slate-200">Python · Pandas · SciPy · Seaborn</span>
-                <span class="text-xs font-semibold tone-text">Fintech &amp; Risk</span>
+                <span class="flex items-center gap-2 flex-wrap justify-end"><span class="status-badge"><span class="status-dot" aria-hidden="true"></span>In Progress</span><span class="text-xs font-semibold tone-text">Fintech &amp; Risk</span></span>
               </div>
-              <h4 id="proj-5-title" class="text-lg font-bold ink">Fintech Credit Risk &amp; Loan Default Modeling</h4>
-              <p class="text-sm muted leading-relaxed">Preprocessed borrower application records (missing income values, outlier debt-to-income ratios, skewed distributions), ran Chi-square and t-tests on default drivers, and structured an interpretable credit-risk tiering framework with default reduction reported only post-validation.</p>
-              <div class="mt-auto pt-3 border-t flex items-center justify-between gap-3 text-[11px] faint" style="border-color:var(--line)"><span>Visual: risk-tier framework (illustrative)</span><div class="flex items-end gap-1.5 h-5 shrink-0" aria-hidden="true"><span class="w-3 h-2.5 bg-cyan-400 rounded-t-sm transition-all duration-200 hover:h-3.5"></span><span class="w-3 h-3.5 bg-amber-400 rounded-t-sm transition-all duration-200 hover:h-4"></span><span class="w-3 h-5 bg-sky-600 rounded-t-sm"></span></div></div>
+              <h4 id="proj-5-title" class="h-anim text-lg font-bold ink">Fintech Credit Risk &amp; Loan Default Modeling</h4>
+              <p class="text-sm font-semibold tone-text leading-snug">Spotting which borrowers are most likely to default.</p>
+              <p class="text-sm muted leading-relaxed">Planned preprocessing of borrower application records (missing income values, outlier debt-to-income ratios, skewed distributions), Chi-square and t-tests on default drivers, and an interpretable credit-risk tiering framework, with any default reduction reported only post-validation.</p>
+              <div class="pv-wrap space-y-3">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <span class="text-xs font-bold ink">Project Preview</span>
+                  <span class="mono text-[10px] font-semibold uppercase tracking-wider faint">Project Screens</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div class="pv-card">
+                    <div class="pv-screen"><div class="pv-code">df[<span class="text-amber-600 dark:text-amber-400">'income'</span>].fillna(med)
+df[<span class="text-amber-600 dark:text-amber-400">'dti'</span>] = clip_outliers(99)
+df[<span class="text-amber-600 dark:text-amber-400">'loan_log'</span>] = np.log1p(amt)
+<span class="text-emerald-600 dark:text-emerald-400 font-bold"># 0 missing values</span></div></div>
+                    <div class="pv-cap">01 · Pandas Preprocessing</div>
+                  </div>
+                  <div class="pv-card">
+                    <div class="pv-screen"><div class="pv-tbl-wrap"><table class="pv-tbl" aria-label="Sample SciPy driver tests">
+<thead><tr><th>Driver</th><th>Stat</th><th>p-val</th></tr></thead>
+<tbody>
+<tr><td>DTI Ratio</td><td>t=6.42</td><td class="text-emerald-600 dark:text-emerald-400 font-bold">&lt;0.001</td></tr>
+<tr><td>Credit Hist</td><td>χ²=28.4</td><td class="text-emerald-600 dark:text-emerald-400 font-bold">&lt;0.001</td></tr>
+<tr><td>Purpose</td><td>χ²=14.1</td><td class="accent font-bold">0.003</td></tr>
+</tbody></table></div></div>
+                    <div class="pv-cap">02 · SciPy Driver Tests</div>
+                  </div>
+                  <div class="pv-card sm:col-span-2">
+                    <div class="pv-screen pv-screen-wide"><div class="flex items-center justify-between gap-2 text-[10px] mono faint mb-1"><span>BORROWER RISK TIERS (PRE-VALIDATION)</span><span class="text-amber-600 dark:text-amber-400 font-bold">SciPy + Seaborn</span></div>
+<div class="grid grid-cols-3 gap-2 text-center">
+  <div class="box p-2"><div class="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold">Tier A · Low</div><div class="text-[11px] faint mt-0.5">DTI &lt; 22%</div></div>
+  <div class="box p-2"><div class="text-[10px] text-amber-600 dark:text-amber-400 font-bold">Tier B · Watch</div><div class="text-[11px] faint mt-0.5">DTI 22–38%</div></div>
+  <div class="box p-2"><div class="text-[10px] text-rose-600 dark:text-rose-400 font-bold">Tier C · High</div><div class="text-[11px] faint mt-0.5">DTI &gt; 38%</div></div>
+</div></div>
+                    <div class="pv-cap">03 · Interpretable Credit-Risk Tiering Framework</div>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-auto pt-1"><a class="repo-btn" href="https://github.com/sharma609406-cloud/fintech-credit-risk-analysis" target="_blank" rel="noopener noreferrer" data-repo="fintech-credit-risk-analysis" aria-label="View Fintech Credit Risk and Loan Default Modeling project on GitHub (opens in a new tab)"><svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg><span>View Project on GitHub</span><svg class="repo-arrow w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8"/></svg></a></div>
+              <div class="pt-3 border-t flex items-center justify-between gap-3 text-[11px] faint" style="border-color:var(--line)"><span>Visual: risk-tier framework (illustrative)</span><div class="flex items-end gap-1.5 h-5 shrink-0" aria-hidden="true"><span class="w-3 h-2.5 bg-cyan-400 rounded-t-sm transition-all duration-200 hover:h-3.5"></span><span class="w-3 h-3.5 bg-amber-400 rounded-t-sm transition-all duration-200 hover:h-4"></span><span class="w-3 h-5 bg-sky-600 rounded-t-sm"></span></div></div>
             </article>
           </div>
         </div>
@@ -665,7 +1277,7 @@
     <section id="skills" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20" aria-labelledby="skills-title">
       <div class="max-w-3xl mb-8 reveal">
         <p class="eyebrow">My Skills &amp; Toolkit</p>
-        <h2 id="skills-title" class="text-[1.75rem] sm:text-4xl font-extrabold ink mt-3 tracking-tight" style="line-height:1.2">The skills behind <span class="bg-gradient-to-r from-sky-700 via-cyan-600 to-amber-600 dark:from-sky-300 dark:via-cyan-300 dark:to-amber-300 bg-clip-text text-transparent" style="padding-bottom:.12em;-webkit-box-decoration-break:clone;box-decoration-break:clone">every dashboard</span></h2>
+        <h2 id="skills-title" class="h-anim text-[1.75rem] sm:text-4xl font-extrabold ink mt-3 tracking-tight" style="line-height:1.2">The skills behind <span class="title-grad">every dashboard</span></h2>
         <p class="text-base muted mt-3 leading-relaxed">The tools I use every day, grouped by what they help me deliver.</p>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -674,7 +1286,7 @@
             <span class="badge w-10 h-10 rounded-xl flex items-center justify-center shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/></svg></span>
             <span class="badge mono text-[11px] font-bold px-2 py-0.5 rounded-md whitespace-nowrap">01 · BUILD</span>
           </div>
-          <h3 class="text-lg font-bold ink mt-4 leading-snug">Data Engineering &amp; Statistics</h3>
+          <h3 class="h-anim text-lg font-bold ink mt-4 leading-snug">Data Engineering &amp; Statistics</h3>
           <p class="text-sm font-semibold tone-text mt-1">Clean data. Tested answers.</p>
           <p class="text-sm muted mt-2 leading-relaxed">Repeatable SQL and Python pipelines, checked with hypothesis tests before anyone acts on the result.</p>
           <div class="mt-auto pt-5">
@@ -695,7 +1307,7 @@
             <span class="badge w-10 h-10 rounded-xl flex items-center justify-center shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></span>
             <span class="badge mono text-[11px] font-bold px-2 py-0.5 rounded-md whitespace-nowrap">02 · AUTOMATE</span>
           </div>
-          <h3 class="text-lg font-bold ink mt-4 leading-snug">MIS Automation &amp; Business Analysis</h3>
+          <h3 class="h-anim text-lg font-bold ink mt-4 leading-snug">MIS Automation &amp; Business Analysis</h3>
           <p class="text-sm font-semibold tone-text mt-1">Less manual work. Faster reports.</p>
           <p class="text-sm muted mt-2 leading-relaxed">Manual routines become automated workflows, with cost-vs.-SLA trade-offs modelled for operations and commercial teams.</p>
           <div class="mt-auto pt-5">
@@ -715,7 +1327,7 @@
             <span class="badge w-10 h-10 rounded-xl flex items-center justify-center shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/><path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"/></svg></span>
             <span class="badge mono text-[11px] font-bold px-2 py-0.5 rounded-md whitespace-nowrap">03 · PRESENT</span>
           </div>
-          <h3 class="text-lg font-bold ink mt-4 leading-snug">BI &amp; Executive Storytelling</h3>
+          <h3 class="h-anim text-lg font-bold ink mt-4 leading-snug">BI &amp; Executive Storytelling</h3>
           <p class="text-sm font-semibold tone-text mt-1">Dashboards people actually use.</p>
           <p class="text-sm muted mt-2 leading-relaxed">Complex datasets become clear dashboards and stories that stakeholders can explore and act on.</p>
           <div class="mt-auto pt-5">
@@ -738,11 +1350,125 @@
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 reveal">
         <div class="max-w-2xl">
           <p class="eyebrow">Systems Architecture</p>
-          <h2 id="arch-title" class="text-2xl sm:text-3xl font-extrabold ink mt-2 tracking-tight">How I work: from raw data to decisions</h2>
+          <h2 id="arch-title" class="h-anim text-2xl sm:text-3xl font-extrabold ink mt-2 tracking-tight">How I work: from raw data to decisions</h2>
           <p id="arch-status" class="text-xs mono faint mt-2" aria-live="polite">All 4 pipeline layers ready — select a stage or pulse the flow.</p>
         </div>
         <button id="pulse-btn" type="button" class="btn btn-sm tone-sky self-start sm:self-auto mono"><span class="w-2 h-2 rounded-full bg-cyan-500" aria-hidden="true"></span><span>Pulse data flow</span></button>
       </div>
+      
+
+      <!-- Futuristic Iron-Man Inspired Analytics Command HUD -->
+      <div id="analytics-hud" class="reveal dark-panel hud-frame p-5 sm:p-7 mb-7">
+        <span class="hud-corner hud-tl" aria-hidden="true"></span><span class="hud-corner hud-tr" aria-hidden="true"></span><span class="hud-corner hud-bl" aria-hidden="true"></span><span class="hud-corner hud-br" aria-hidden="true"></span>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- Left: Holographic Arc-Reactor Radar -->
+          <div class="lg:col-span-5 flex justify-center">
+            <svg viewBox="0 0 360 360" class="w-full max-w-[290px] sm:max-w-[330px] h-auto select-none" role="img" aria-label="Interactive holographic analytics core connecting 5 portfolio domains">
+              <defs>
+                <radialGradient id="hudCoreGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.38"/>
+                  <stop offset="65%" stop-color="#0284c7" stop-opacity="0.10"/>
+                  <stop offset="100%" stop-color="#050a14" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="hudSweepGrad" x1="50%" y1="50%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.28"/>
+                  <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Ambient Reactor Glow -->
+              <circle cx="180" cy="180" r="155" fill="url(#hudCoreGlow)"/>
+
+              <!-- Radar Sweep Sector -->
+              <g class="hud-sweep">
+                <path d="M180 180 L180 42 A138 138 0 0 1 278 82 Z" fill="url(#hudSweepGrad)"/>
+              </g>
+
+              <!-- Outer Segmented HUD Ring (CW) -->
+              <g class="hud-ring-cw" fill="none">
+                <circle cx="180" cy="180" r="154" stroke="#38bdf8" stroke-opacity="0.25" stroke-width="1.5" stroke-dasharray="18 8 4 8"/>
+                <circle cx="180" cy="180" r="144" stroke="#22d3ee" stroke-opacity="0.16" stroke-width="1"/>
+              </g>
+
+              <!-- Middle Telemetry Ring (CCW) -->
+              <g class="hud-ring-ccw" fill="none">
+                <circle cx="180" cy="180" r="102" stroke="#22d3ee" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="28 12 6 12"/>
+                <circle cx="180" cy="180" r="92" stroke="#fbbf24" stroke-opacity="0.32" stroke-width="1.2" stroke-dasharray="4 10"/>
+              </g>
+
+              <!-- Inner Arc-Reactor Ring (Fast CW) -->
+              <g class="hud-ring-fast" fill="none">
+                <circle cx="180" cy="180" r="64" stroke="#38bdf8" stroke-opacity="0.65" stroke-width="2.5" stroke-dasharray="16 8"/>
+              </g>
+
+              <!-- Target Lock-On Beam (Rotates to active node) -->
+              <g id="hud-lock-beam" class="hud-lock-beam">
+                <line x1="180" y1="180" x2="180" y2="54" stroke="#22d3ee" stroke-width="2" stroke-dasharray="4 4"/>
+                <circle cx="180" cy="54" r="30" fill="none" stroke="#22d3ee" stroke-width="1.8" stroke-opacity="0.9"/>
+              </g>
+
+              <!-- Central Arc Reactor Core -->
+              <circle class="hud-core-pulse" cx="180" cy="180" r="46" fill="#061224" stroke="#22d3ee" stroke-width="2"/>
+              <circle cx="180" cy="180" r="38" fill="none" stroke="#38bdf8" stroke-opacity="0.4" stroke-width="1"/>
+              <text x="180" y="173" text-anchor="middle" dominant-baseline="middle" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" letter-spacing="1.4">YS · CORE</text>
+              <text x="180" y="189" text-anchor="middle" dominant-baseline="middle" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" font-weight="800" letter-spacing="0.4">DECISION HUB</text>
+
+              <!-- 5 Interactive Portfolio Domain Nodes -->
+              <g class="hud-node" data-hud-idx="0" role="button" tabindex="0" aria-label="Select domain 01 OPS"><circle class="hud-node-bg" cx="180.0" cy="54.0" r="25" fill="#081120" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.5"/><text x="180.0" y="48.0" text-anchor="middle" dominant-baseline="middle" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700">01</text><text x="180.0" y="60.5" text-anchor="middle" dominant-baseline="middle" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" font-weight="800" letter-spacing="0.3">OPS</text></g>
+              <g class="hud-node" data-hud-idx="1" role="button" tabindex="0" aria-label="Select domain 02 SAAS"><circle class="hud-node-bg" cx="299.8" cy="141.1" r="25" fill="#081120" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.5"/><text x="299.8" y="135.1" text-anchor="middle" dominant-baseline="middle" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700">02</text><text x="299.8" y="147.6" text-anchor="middle" dominant-baseline="middle" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" font-weight="800" letter-spacing="0.3">SAAS</text></g>
+              <g class="hud-node" data-hud-idx="2" role="button" tabindex="0" aria-label="Select domain 03 JOBS"><circle class="hud-node-bg" cx="254.1" cy="281.9" r="25" fill="#081120" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.5"/><text x="254.1" y="275.9" text-anchor="middle" dominant-baseline="middle" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700">03</text><text x="254.1" y="288.4" text-anchor="middle" dominant-baseline="middle" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" font-weight="800" letter-spacing="0.3">JOBS</text></g>
+              <g class="hud-node" data-hud-idx="3" role="button" tabindex="0" aria-label="Select domain 04 RETAIL"><circle class="hud-node-bg" cx="105.9" cy="281.9" r="25" fill="#081120" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.5"/><text x="105.9" y="275.9" text-anchor="middle" dominant-baseline="middle" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700">04</text><text x="105.9" y="288.4" text-anchor="middle" dominant-baseline="middle" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" font-weight="800" letter-spacing="0.3">RETAIL</text></g>
+              <g class="hud-node" data-hud-idx="4" role="button" tabindex="0" aria-label="Select domain 05 RISK"><circle class="hud-node-bg" cx="60.2" cy="141.1" r="25" fill="#081120" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.5"/><text x="60.2" y="135.1" text-anchor="middle" dominant-baseline="middle" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700">05</text><text x="60.2" y="147.6" text-anchor="middle" dominant-baseline="middle" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" font-weight="800" letter-spacing="0.3">RISK</text></g>
+            </svg>
+          </div>
+
+          <!-- Right: HUD Telemetry Readout -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-2">
+                <span class="relative flex h-2 w-2 shrink-0" aria-hidden="true"><span class="ping absolute inline-flex h-full w-full rounded-full bg-cyan-400"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-cyan-400"></span></span>
+                <span class="mono text-[11px] font-bold uppercase tracking-widest text-cyan-300">Decision Radar · 5 Domains, 1 Analytics Core</span>
+              </div>
+              <button id="hud-status" type="button" class="mono text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 hover:border-cyan-400/60 transition-colors cursor-pointer" title="Toggle auto-scan">LIVE SCAN</button>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5" role="group" aria-label="Select portfolio domain in HUD">
+              <button type="button" class="hud-pill" data-hud-btn="0" aria-pressed="true">01 Ops</button>
+              <button type="button" class="hud-pill" data-hud-btn="1" aria-pressed="false">02 SaaS</button>
+              <button type="button" class="hud-pill" data-hud-btn="2" aria-pressed="false">03 Jobs</button>
+              <button type="button" class="hud-pill" data-hud-btn="3" aria-pressed="false">04 Retail</button>
+              <button type="button" class="hud-pill" data-hud-btn="4" aria-pressed="false">05 Risk</button>
+            </div>
+
+            <div class="hud-stat space-y-1.5">
+              <p id="hud-domain-code" class="mono text-[10px] font-bold uppercase tracking-widest text-cyan-400">01 · SUPPLY CHAIN &amp; LOGISTICS</p>
+              <h3 id="hud-domain-title" class="text-lg sm:text-xl font-extrabold text-white tracking-tight">Pinpointing Why Shipments Run Late</h3>
+              <p id="hud-domain-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">Turns scattered carrier logs and freight rates into a clear route map—showing which hubs slow deliveries down and cost extra.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div class="hud-stat">
+                <p class="mono text-[10px] uppercase tracking-wider text-slate-400">Tools Used</p>
+                <p id="hud-stack" class="text-xs font-bold text-white mt-1">Power Query · Tableau</p>
+              </div>
+              <div class="hud-stat">
+                <p class="mono text-[10px] uppercase tracking-wider text-slate-400">How It Works</p>
+                <p id="hud-method" class="text-xs font-bold text-cyan-300 mt-1">Cost vs. On-Time Trade-Off</p>
+              </div>
+              <div class="hud-stat">
+                <p class="mono text-[10px] uppercase tracking-wider text-slate-400">Key Outcome</p>
+                <p id="hud-output" class="text-xs font-bold text-amber-300 mt-1">Bottleneck Hub Map</p>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 flex-wrap pt-1">
+              <span class="mono text-[11px] text-slate-400">Tap any node or domain pill to explore</span>
+              <a id="hud-jump" href="#proj-1-title" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-400/35 hover:bg-cyan-400 hover:text-slate-950 transition-colors">See Full Case Study <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div aria-hidden="true" class="hidden lg:flex items-center relative h-5 mb-3 px-2">
         <div class="w-full h-[2px] rounded-full bg-gradient-to-r from-sky-600/40 via-cyan-400/75 to-amber-400/55"></div>
         <span id="arch-packet" class="data-packet"></span>
@@ -790,7 +1516,7 @@
         <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div class="lg:col-span-7 space-y-4">
             <p class="eyebrow !text-cyan-400">Next Step</p>
-            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Ready to turn your operational and commercial data into a reliable decision engine?</h2>
+            <h2 class="h-anim text-2xl sm:text-3xl font-extrabold tracking-tight">Ready to turn your operational and commercial data into a reliable decision engine?</h2>
             <p class="text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed">Whether you are hiring a <strong class="text-white">Data Analyst</strong>, <strong class="text-white">Business Analyst</strong>, or <strong class="text-white">MIS / BI Specialist</strong>, I bring clean SQL and Python pipelines, automated Power Query reporting, and executive-ready Power BI and Tableau storytelling.</p>
           </div>
           <div class="lg:col-span-5 flex flex-wrap lg:justify-end gap-3">
@@ -850,6 +1576,7 @@
     </div>
   </div>
 
+  <button id="btt-btn" type="button" class="btt-btn" aria-label="Back to top" title="Back to top"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg></button>
   <div id="toast" role="status" aria-live="polite" hidden class="panel-in fixed bottom-5 right-5 z-[60] px-4 py-2.5 rounded-xl bg-slate-950 text-white text-xs font-semibold shadow-xl border border-cyan-400/30"></div>
 
   <script>
@@ -900,14 +1627,23 @@
       }, { passive: true });
     }
 
-    /* ---------- Scroll: progress, parallax, active nav ---------- */
-    const progress = $('#scroll-progress'), orbTop = $('#orb-top'), orbBottom = $('#orb-bottom');
-    const navLinks = $$('.nav-link');
+    /* ---------- Scroll: progress, parallax, active nav & sliding pill ---------- */
+    const header = $('#site-header'), progress = $('#scroll-progress'), orbTop = $('#orb-top'), orbBottom = $('#orb-bottom');
+    const navDock = $('#nav-dock'), navPill = $('#nav-pill'), navLinks = $$('.nav-link'), mobileLinks = $$('.mobile-link');
     const spied = $$('main > section[id], footer[id]');
-    let ticking = false;
-    function onScroll() {
+    let ticking = false, lastNavId = null;
+    function moveNavPill(activeLink) {
+      if (!navPill || !navDock) return;
+      if (!activeLink || !navDock.offsetParent) { navPill.style.opacity = '0'; return; }
+      navPill.style.width = activeLink.offsetWidth + 'px';
+      navPill.style.transform = 'translate3d(' + activeLink.offsetLeft + 'px,0,0)';
+      navPill.style.opacity = '1';
+    }
+    function onScroll(forcePill) {
       ticking = false;
       const y = window.scrollY;
+      header.classList.toggle('is-scrolled', y > 18);
+      const btt = $('#btt-btn'); if (btt) btt.classList.toggle('is-shown', y > 520);
       const max = root.scrollHeight - root.clientHeight;
       progress.style.transform = 'scaleX(' + (max > 0 ? clamp(y / max, 0, 1) : 0).toFixed(4) + ')';
       if (!reduceMotion() && y < 800) {
@@ -918,11 +1654,29 @@
       const atBottom = max > 0 && y >= max - 4;
       spied.forEach(s => { if (y >= s.offsetTop - 140) current = s.id; });
       if (atBottom) current = 'contact';
-      navLinks.forEach(a => a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + current)));
+      if (current !== lastNavId || forcePill === true) {
+        lastNavId = current;
+        let activeLink = null;
+        navLinks.forEach(a => {
+          const hit = a.getAttribute('href') === '#' + current;
+          a.setAttribute('aria-current', String(hit));
+          if (hit) activeLink = a;
+        });
+        mobileLinks.forEach(a => a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + current)));
+        moveNavPill(activeLink);
+      }
     }
-    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-    addEventListener('resize', onScroll, { passive: true });
-    onScroll();
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => onScroll(false)); } }, { passive: true });
+    addEventListener('resize', () => onScroll(true), { passive: true });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => onScroll(true));
+    onScroll(true);
+
+    /* ---------- Pause illustration animations when off-screen ---------- */
+    const arts = $$('.art');
+    if ('IntersectionObserver' in window) {
+      const artIO = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('in-view', e.isIntersecting)), { rootMargin: '80px' });
+      arts.forEach(a => artIO.observe(a));
+    } else arts.forEach(a => a.classList.add('in-view'));
 
     /* ---------- Reveal on scroll ---------- */
     const reveals = $$('.reveal');
@@ -948,6 +1702,7 @@
     });
 
     $('#year').textContent = new Date().getFullYear();
+    const bttBtn = $('#btt-btn'); if (bttBtn) bttBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduceMotion() ? 'auto' : 'smooth' }));
 
     /* ---------- Copy email + toast ---------- */
     const toast = $('#toast'); let toastTimer;
@@ -978,9 +1733,12 @@
 
     /* ---------- Mobile menu ---------- */
     const menuBtn = $('#menu-btn'), menu = $('#mobile-menu');
+    const menuIconOpen = $('#menu-icon-open'), menuIconClose = $('#menu-icon-close');
     function setMenu(open) {
       menu.hidden = !open; menuBtn.setAttribute('aria-expanded', String(open));
       menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      menuIconOpen.classList.toggle('hidden', open);
+      menuIconClose.classList.toggle('hidden', !open);
     }
     menuBtn.addEventListener('click', () => setMenu(menu.hidden));
     $$('.mobile-link').forEach(a => a.addEventListener('click', () => setMenu(false)));
@@ -998,6 +1756,16 @@
         if (match) { shown++; c.classList.add('is-visible'); restart(c, 'panel-in'); }
       });
       count.textContent = 'Showing ' + shown + ' of ' + cards.length + ' case studies';
+    }));
+
+    // Ensure #proj-* anchor jumps (e.g. from Why Hire Me or Decision Radar HUD) unhide filtered-out cards first
+    $$('a[href^="#proj-"]').forEach(link => link.addEventListener('click', () => {
+      const target = document.getElementById(link.getAttribute('href').slice(1));
+      const card = target && target.closest('.project-card');
+      if (card && card.hidden) {
+        const allBtn = $('.pill-tab[data-filter="all"]');
+        if (allBtn) allBtn.click();
+      }
     }));
 
     /* ---------- Visual tabs (roving tabindex + arrow keys) ---------- */
@@ -1066,6 +1834,592 @@
       if (!reduceMotion()) restart(packet, 'is-running');
       stages.forEach((s, i) => setTimeout(() => highlight(s), 400 + i * 180));
     });
+
+    /* ---------- Google Data Analytics 6-Phase Animated Reel (60fps Canvas, Zero-Lag) ---------- */
+    (() => {
+      const canvas = $('#journey-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d', { alpha: true });
+      const progressEl = $('#reel-progress');
+      const stagePills = $$('[data-reel-stage]');
+      const toggleBtn = $('#reel-toggle');
+      const iconPause = $('#reel-icon-pause'), iconPlay = $('#reel-icon-play'), toggleLabel = $('#reel-toggle-label');
+      const DURATION = 15000; // 15s seamless loop (2.5s per phase)
+      const PHASES = [
+        { num: '01', name: 'ASK',     color: '#38bdf8', glow: 'rgba(56,189,248,0.26)' },
+        { num: '02', name: 'PREPARE', color: '#60a5fa', glow: 'rgba(96,165,250,0.25)' },
+        { num: '03', name: 'PROCESS', color: '#22d3ee', glow: 'rgba(34,211,238,0.26)' },
+        { num: '04', name: 'ANALYZE', color: '#a78bfa', glow: 'rgba(167,139,250,0.25)' },
+        { num: '05', name: 'SHARE',   color: '#fbbf24', glow: 'rgba(251,191,36,0.24)' },
+        { num: '06', name: 'ACT',     color: '#34d399', glow: 'rgba(52,211,153,0.26)' }
+      ];
+
+      let W = 0, H = 0, dpr = 1, nodeCoords = [];
+      let playing = true, inView = false, rafId = 0, elapsed = 0, lastTs = 0, activeStage = -1;
+
+      // Pre-allocated particles for zero-GC 60fps performance
+      const particles = Array.from({ length: 26 }, (_, i) => ({
+        offset: i / 26,
+        lane: ((i % 5) - 2) * 0.85,
+        size: 1.9 + (i % 3) * 0.75,
+        speed: 0.92 + (i % 4) * 0.05
+      }));
+
+      function computeLayout() {
+        const isMobile = W < 620;
+        if (isMobile) {
+          // Clean 2-row 3x2 grid for mobile: Ask -> Prepare -> Process / Analyze -> Share -> Act
+          const xs = [0.20, 0.50, 0.80];
+          const ys = [0.30, 0.72];
+          nodeCoords = [
+            { x: W * xs[0], y: H * ys[0] },
+            { x: W * xs[1], y: H * ys[0] },
+            { x: W * xs[2], y: H * ys[0] },
+            { x: W * xs[0], y: H * ys[1] },
+            { x: W * xs[1], y: H * ys[1] },
+            { x: W * xs[2], y: H * ys[1] }
+          ];
+        } else {
+          // Sleek sweeping wave across laptop/tablet width
+          const xs = [0.10, 0.26, 0.42, 0.58, 0.74, 0.90];
+          const ys = [0.56, 0.41, 0.56, 0.41, 0.56, 0.41];
+          nodeCoords = xs.map((fx, i) => ({ x: W * fx, y: H * ys[i] }));
+        }
+      }
+
+      function resizeCanvas() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = Math.max(280, Math.round(rect.width));
+        H = Math.max(200, Math.round(rect.height));
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        computeLayout();
+        if (!playing || reduceMotion()) drawFrame(reduceMotion() ? 13200 : elapsed);
+      }
+
+      function rrect(x, y, w, h, r) {
+        const rad = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + rad, y);
+        ctx.arcTo(x + w, y, x + w, y + h, rad);
+        ctx.arcTo(x + w, y + h, x, y + h, rad);
+        ctx.arcTo(x, y + h, x, y, rad);
+        ctx.arcTo(x, y, x + w, y, rad);
+        ctx.closePath();
+      }
+
+      // Sample point along the 5 segments connecting the 6 nodes (smooth cubic interpolation)
+      function samplePath(u) {
+        const segCount = 5;
+        const scaled = Math.max(0, Math.min(0.9999, u)) * segCount;
+        const idx = Math.floor(scaled);
+        const t = scaled - idx;
+        const a = nodeCoords[idx], b = nodeCoords[idx + 1];
+        if (!a || !b) return { x: W / 2, y: H / 2 };
+
+        // Smooth S-curve wrap between row 1 (idx=2 Process) and row 2 (idx=3 Analyze) on mobile
+        if (W < 620 && idx === 2) {
+          const midY = (a.y + b.y) / 2;
+          const c1x = a.x + 26, c1y = a.y + (midY - a.y) * 0.85;
+          const c2x = b.x - 26, c2y = b.y - (b.y - midY) * 0.85;
+          const mt = 1 - t;
+          return {
+            x: mt*mt*mt*a.x + 3*mt*mt*t*c1x + 3*mt*t*t*c2x + t*t*t*b.x,
+            y: mt*mt*mt*a.y + 3*mt*mt*t*c1y + 3*mt*t*t*c2y + t*t*t*b.y
+          };
+        }
+        const c1x = a.x + (b.x - a.x) * 0.45, c1y = a.y;
+        const c2x = b.x - (b.x - a.x) * 0.45, c2y = b.y;
+        const mt = 1 - t;
+        return {
+          x: mt*mt*mt*a.x + 3*mt*mt*t*c1x + 3*mt*t*t*c2x + t*t*t*b.x,
+          y: mt*mt*mt*a.y + 3*mt*mt*t*c1y + 3*mt*t*t*c2y + t*t*t*b.y
+        };
+      }
+
+      function traceTrack(maxU) {
+        const steps = 64;
+        const limit = Math.max(1, Math.round(steps * maxU));
+        ctx.beginPath();
+        for (let s = 0; s <= limit; s++) {
+          const pt = samplePath((s / steps));
+          if (s === 0) ctx.moveTo(pt.x, pt.y);
+          else ctx.lineTo(pt.x, pt.y);
+        }
+      }
+
+      function setStageUI(idx) {
+        if (idx === activeStage) return;
+        activeStage = idx;
+        stagePills.forEach((b, i) => b.setAttribute('aria-pressed', String(i === idx)));
+      }
+
+      function drawPhaseIcon(i, cx, cy, size, p, isActive) {
+        const col = PHASES[i].color;
+        ctx.save();
+        ctx.translate(cx, cy);
+        if (i === 0) {
+          // 01 ASK: Concentric radar pulse + '?' focus core
+          const pulse = (p * 3) % 1;
+          ctx.strokeStyle = col;
+          ctx.globalAlpha = 0.75 * (1 - pulse);
+          ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.arc(0, 0, size * (0.45 + pulse * 0.55), 0, Math.PI * 2); ctx.stroke();
+          ctx.globalAlpha = 1;
+          ctx.fillStyle = isActive ? col : 'rgba(56,189,248,0.22)';
+          ctx.beginPath(); ctx.arc(0, 0, size * 0.42, 0, Math.PI * 2); ctx.fill();
+          ctx.font = '800 ' + Math.round(size * 0.58) + 'px "Plus Jakarta Sans", sans-serif';
+          ctx.fillStyle = isActive ? '#041018' : col;
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText('?', 0, 1);
+        } else if (i === 1) {
+          // 02 PREPARE: Layered data cylinders/tables filling up
+          const bw = size * 1.1, bh = size * 0.24, gap = size * 0.34;
+          const activeRow = Math.floor((p * 12) % 3);
+          for (let r = 0; r < 3; r++) {
+            rrect(-bw / 2, -gap + r * gap - bh / 2, bw, bh, 3);
+            ctx.fillStyle = (r <= activeRow || isActive) ? col : 'rgba(96,165,250,0.25)';
+            ctx.globalAlpha = r === activeRow ? 1 : 0.45;
+            ctx.fill();
+          }
+        } else if (i === 2) {
+          // 03 PROCESS: Dual counter-rotating precision gears/filter ring
+          ctx.rotate(p * Math.PI * 8);
+          ctx.strokeStyle = col; ctx.lineWidth = 2.2; ctx.setLineDash([4, 3]);
+          ctx.beginPath(); ctx.arc(0, 0, size * 0.62, 0, Math.PI * 2); ctx.stroke();
+          ctx.rotate(-p * Math.PI * 14);
+          ctx.setLineDash([3, 3]); ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.arc(0, 0, size * 0.36, 0, Math.PI * 2); ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = col;
+          ctx.beginPath(); ctx.arc(0, 0, size * 0.14, 0, Math.PI * 2); ctx.fill();
+        } else if (i === 3) {
+          // 04 ANALYZE: Smooth bell/trend curve + scanning dot
+          const cw = size * 1.35;
+          ctx.strokeStyle = col; ctx.lineWidth = 2;
+          ctx.beginPath();
+          for (let k = 0; k <= 16; k++) {
+            const u = k / 16;
+            const sx = -cw / 2 + u * cw;
+            const sy = size * 0.35 - Math.exp(-Math.pow((u - 0.5) * 3.2, 2)) * (size * 0.82);
+            if (k === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+          }
+          ctx.stroke();
+          const du = 0.5 + Math.sin(p * Math.PI * 10) * 0.34;
+          const dy = size * 0.35 - Math.exp(-Math.pow((du - 0.5) * 3.2, 2)) * (size * 0.82);
+          ctx.fillStyle = '#fff';
+          ctx.beginPath(); ctx.arc(-cw / 2 + du * cw, dy, 2.8, 0, Math.PI * 2); ctx.fill();
+        } else if (i === 4) {
+          // 05 SHARE: Animated dashboard bar chart
+          const bw = size * 0.28, gap = size * 0.14;
+          const startX = -(bw * 3 + gap * 2) / 2;
+          const base = [0.48, 0.76, 1.0];
+          base.forEach((b, bi) => {
+            const h = size * 0.92 * b * (0.68 + 0.32 * Math.sin(p * Math.PI * 8 + bi * 1.1));
+            rrect(startX + bi * (bw + gap), size * 0.45 - h, bw, h, 2.5);
+            ctx.fillStyle = col;
+            ctx.globalAlpha = bi === 2 ? 1 : 0.62;
+            ctx.fill();
+          });
+        } else {
+          // 06 ACT: Expanding emerald impact ring + crisp checkmark
+          const ringP = (p * 4) % 1;
+          ctx.strokeStyle = col;
+          ctx.globalAlpha = 0.8 * (1 - ringP);
+          ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.arc(0, 0, size * (0.48 + ringP * 0.52), 0, Math.PI * 2); ctx.stroke();
+          ctx.globalAlpha = 1;
+          ctx.fillStyle = isActive ? col : 'rgba(52,211,153,0.22)';
+          ctx.beginPath(); ctx.arc(0, 0, size * 0.46, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = isActive ? '#041018' : col;
+          ctx.lineWidth = 2.4; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+          ctx.beginPath();
+          ctx.moveTo(-size * 0.20, size * 0.02);
+          ctx.lineTo(-size * 0.04, size * 0.18);
+          ctx.lineTo(size * 0.24, -size * 0.16);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function drawFrame(ms) {
+        const t = ((ms % DURATION) + DURATION) % DURATION;
+        const p = t / DURATION; // 0..1
+        const stage = Math.min(5, Math.floor(p * 6));
+        const localP = (p * 6) - stage;
+        setStageUI(stage);
+        if (progressEl) progressEl.style.transform = 'scaleX(' + Math.max(0.02, p).toFixed(4) + ')';
+
+        ctx.clearRect(0, 0, W, H);
+
+        // Minimal dot-matrix background (fast & subtle)
+        ctx.fillStyle = 'rgba(56,189,248,0.11)';
+        const step = W < 500 ? 22 : 26;
+        for (let gx = step; gx < W; gx += step) {
+          for (let gy = step; gy < H; gy += step) {
+            ctx.fillRect(gx, gy, 1.2, 1.2);
+          }
+        }
+
+        // Ambient glow behind the active phase
+        const activeCoord = nodeCoords[stage] || { x: W / 2, y: H / 2 };
+        const glow = ctx.createRadialGradient(activeCoord.x, activeCoord.y, 4, activeCoord.x, activeCoord.y, W < 620 ? 90 : 140);
+        glow.addColorStop(0, PHASES[stage].glow);
+        glow.addColorStop(1, 'rgba(5,10,20,0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, W, H);
+
+        // Base pipeline track
+        ctx.strokeStyle = 'rgba(148,163,184,0.16)';
+        ctx.lineWidth = 2.5;
+        traceTrack(1);
+        ctx.stroke();
+
+        // Illuminated active track
+        const grad = ctx.createLinearGradient(0, 0, W, H * 0.4);
+        grad.addColorStop(0, '#38bdf8');
+        grad.addColorStop(0.45, '#22d3ee');
+        grad.addColorStop(0.75, '#fbbf24');
+        grad.addColorStop(1, '#34d399');
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 3;
+        traceTrack(Math.min(1, p * 1.06));
+        ctx.stroke();
+
+        // Flowing data particles: scattered before Process (u < 0.4), laser-aligned after Process
+        particles.forEach(pt => {
+          const u = (pt.offset + p * 1.35 * pt.speed) % 1;
+          const pos = samplePath(u);
+          const chaos = Math.max(0, 1 - u * 2.3);
+          const jitterY = Math.sin(u * 22 + pt.offset * 30) * (W < 620 ? 9 : 14) * chaos + pt.lane * 4 * chaos;
+          const phaseIdx = Math.min(5, Math.floor(u * 6));
+          ctx.fillStyle = PHASES[phaseIdx].color;
+          ctx.globalAlpha = 0.25 + 0.72 * Math.sin(u * Math.PI);
+          ctx.beginPath();
+          ctx.arc(pos.x, pos.y + jitterY, pt.size, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.globalAlpha = 1;
+
+        // Traveling lead energy comet
+        const head = samplePath(p);
+        const headGlow = ctx.createRadialGradient(head.x, head.y, 1, head.x, head.y, 14);
+        headGlow.addColorStop(0, '#ffffff');
+        headGlow.addColorStop(0.4, PHASES[stage].color);
+        headGlow.addColorStop(1, 'rgba(34,211,238,0)');
+        ctx.fillStyle = headGlow;
+        ctx.beginPath(); ctx.arc(head.x, head.y, 14, 0, Math.PI * 2); ctx.fill();
+
+        // Draw 6 phase cards
+        const isMobile = W < 620;
+        const boxW = isMobile ? Math.min(96, W * 0.28) : Math.min(112, W * 0.14);
+        const boxH = isMobile ? Math.min(90, H * 0.36) : Math.min(106, H * 0.37);
+        const iconSize = isMobile ? 14 : 18;
+
+        nodeCoords.forEach((nc, i) => {
+          const ph = PHASES[i];
+          const isActive = i === stage;
+          const isPast = i < stage;
+          const scale = isActive ? 1 + Math.sin(localP * Math.PI) * 0.055 : 1;
+
+          ctx.save();
+          ctx.translate(nc.x, nc.y);
+          ctx.scale(scale, scale);
+
+          const bx = -boxW / 2, by = -boxH / 2;
+          rrect(bx, by, boxW, boxH, 14);
+          ctx.fillStyle = isActive ? 'rgba(12,22,41,0.97)' : 'rgba(8,15,29,0.90)';
+          ctx.fill();
+          ctx.lineWidth = isActive ? 2 : 1;
+          ctx.strokeStyle = isActive ? ph.color : (isPast ? 'rgba(56,189,248,0.40)' : 'rgba(51,65,85,0.65)');
+          ctx.stroke();
+
+          // Phase number pill at top-left
+          ctx.font = '700 ' + (isMobile ? 9 : 10) + 'px "JetBrains Mono", monospace';
+          ctx.fillStyle = isActive ? ph.color : '#64748b';
+          ctx.textAlign = 'left';
+          ctx.fillText(ph.num, bx + 9, by + 15);
+
+          // Active status dot top-right
+          if (isActive) {
+            ctx.fillStyle = ph.color;
+            ctx.beginPath(); ctx.arc(bx + boxW - 11, by + 12, 2.8, 0, Math.PI * 2); ctx.fill();
+          }
+
+          // Animated visual icon centered cleanly between number and label
+          drawPhaseIcon(i, 0, 1, iconSize, p, isActive);
+
+          // Crisp 1-word phase label at bottom
+          ctx.font = '800 ' + (isMobile ? 9.5 : 11) + 'px "Plus Jakarta Sans", Inter, sans-serif';
+          ctx.fillStyle = isActive ? '#ffffff' : (isPast ? '#cbd5e1' : '#94a3b8');
+          ctx.textAlign = 'center';
+          ctx.fillText(ph.name, 0, by + boxH - 11);
+
+          ctx.restore();
+        });
+      }
+
+      function tick(ts) {
+        if (!playing || !inView || reduceMotion()) { rafId = 0; return; }
+        if (lastTs) elapsed = (elapsed + Math.min(50, ts - lastTs)) % DURATION;
+        lastTs = ts;
+        drawFrame(elapsed);
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function syncPlayback() {
+        if (playing && inView && !reduceMotion()) {
+          if (!rafId) { lastTs = 0; rafId = requestAnimationFrame(tick); }
+        } else if (rafId) {
+          cancelAnimationFrame(rafId); rafId = 0;
+        }
+      }
+
+      toggleBtn.addEventListener('click', () => {
+        playing = !playing;
+        toggleBtn.setAttribute('aria-pressed', String(!playing));
+        toggleBtn.setAttribute('aria-label', playing ? 'Pause animated data journey' : 'Play animated data journey');
+        iconPause.classList.toggle('hidden', !playing);
+        iconPlay.classList.toggle('hidden', playing);
+        toggleLabel.textContent = playing ? 'Pause' : 'Play';
+        if (playing) syncPlayback();
+        else { syncPlayback(); drawFrame(elapsed); }
+      });
+
+      function jumpToStage(idx) {
+        elapsed = idx * (DURATION / 6) + 120;
+        drawFrame(elapsed);
+      }
+      stagePills.forEach(btn => btn.addEventListener('click', () => jumpToStage(parseInt(btn.dataset.reelStage, 10) || 0)));
+
+      // Allow tapping directly on any phase node inside the canvas
+      canvas.addEventListener('click', e => {
+        const rect = canvas.getBoundingClientRect();
+        const cx = e.clientX - rect.left, cy = e.clientY - rect.top;
+        let best = -1, bestDist = 3600;
+        nodeCoords.forEach((nc, i) => {
+          const d = (nc.x - cx) ** 2 + (nc.y - cy) ** 2;
+          if (d < bestDist) { bestDist = d; best = i; }
+        });
+        if (best >= 0) jumpToStage(best);
+      });
+
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(es => {
+          inView = es[0].isIntersecting;
+          syncPlayback();
+        }, { threshold: 0.05 }).observe(canvas);
+      } else { inView = true; syncPlayback(); }
+
+      if ('ResizeObserver' in window) new ResizeObserver(resizeCanvas).observe(canvas.parentElement);
+      else addEventListener('resize', resizeCanvas, { passive: true });
+      resizeCanvas();
+    })();
+
+    /* ---------- Hero Live BI Workbench (Auto-cycle + Interactive Switch + Subtle 3D Tilt) ---------- */
+    (() => {
+      const card = $('#bi-cmd');
+      if (!card) return;
+      const tabs = $$('[data-bi-idx]', card);
+      const stackTag = $('#bi-stack-tag'), kpiLabel = $('#bi-kpi-label'), kpiVal = $('#bi-kpi-val'), badge = $('#bi-badge');
+      const line = $('#bi-line'), area = $('#bi-area'), dot = $('#bi-dot');
+      const bars = [1,2,3,4,5,6,7,8].map(n => $('#bi-b' + n));
+
+      const SCENES = [
+        {
+          stack: 'Power Query · Tableau',
+          label: 'Hub SLA & Freight Model',
+          val: 'Route Bottleneck Lens',
+          badge: 'Pre-Validation',
+          color: '#22d3ee',
+          line: 'M 10 74 C 60 66, 95 44, 145 48 C 195 52, 240 24, 308 18',
+          area: 'M 10 74 C 60 66, 95 44, 145 48 C 195 52, 240 24, 308 18 L 308 92 L 10 92 Z',
+          dot: [308, 18],
+          heights: [30, 44, 38, 54, 48, 62, 70, 76]
+        },
+        {
+          stack: 'SQL · SciPy · Power BI',
+          label: 'Onboarding A/B Experiment',
+          val: 'Funnel & CAC-to-LTV',
+          badge: 'α < 0.05 Ready',
+          color: '#38bdf8',
+          line: 'M 10 80 C 65 72, 110 62, 160 40 C 210 22, 255 26, 308 12',
+          area: 'M 10 80 C 65 72, 110 62, 160 40 C 210 22, 255 26, 308 12 L 308 92 L 10 92 Z',
+          dot: [308, 12],
+          heights: [22, 34, 46, 58, 52, 68, 74, 82]
+        },
+        {
+          stack: 'Python · SciPy · Seaborn',
+          label: 'Borrower Default Drivers',
+          val: 'Credit-Risk Tiering',
+          badge: 'Statistically Tested',
+          color: '#fbbf24',
+          line: 'M 10 24 C 60 32, 110 46, 160 52 C 210 58, 255 68, 308 76',
+          area: 'M 10 24 C 60 32, 110 46, 160 52 C 210 58, 255 68, 308 76 L 308 92 L 10 92 Z',
+          dot: [308, 76],
+          heights: [72, 64, 58, 50, 44, 36, 28, 22]
+        }
+      ];
+
+      let cur = 0, timer = null, paused = false;
+      function applyScene(idx) {
+        cur = idx;
+        const sc = SCENES[idx];
+        tabs.forEach((t, i) => t.setAttribute('aria-selected', String(i === idx)));
+        stackTag.textContent = sc.stack;
+        kpiLabel.textContent = sc.label;
+        kpiVal.textContent = sc.val;
+        badge.textContent = sc.badge;
+        line.setAttribute('d', sc.line);
+        line.setAttribute('stroke', sc.color);
+        area.setAttribute('d', sc.area);
+        dot.setAttribute('cx', sc.dot[0]);
+        dot.setAttribute('cy', sc.dot[1]);
+        dot.setAttribute('stroke', sc.color);
+        bars.forEach((b, bi) => {
+          if (!b) return;
+          const h = sc.heights[bi];
+          b.setAttribute('height', h);
+          b.setAttribute('y', 92 - h);
+        });
+      }
+
+      tabs.forEach(t => t.addEventListener('click', () => {
+        paused = true;
+        applyScene(parseInt(t.dataset.biIdx, 10) || 0);
+      }));
+
+      if (!reduceMotion()) {
+        timer = setInterval(() => {
+          if (!paused) applyScene((cur + 1) % SCENES.length);
+        }, 4200);
+      }
+
+      // Subtle 3D tilt on desktop fine pointers
+      if (matchMedia('(pointer: fine)').matches && !reduceMotion()) {
+        card.addEventListener('pointermove', e => {
+          const r = card.getBoundingClientRect();
+          const rx = (((e.clientY - r.top) / r.height) - 0.5) * -5;
+          const ry = (((e.clientX - r.left) / r.width) - 0.5) * 6;
+          card.style.transform = 'perspective(900px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
+        }, { passive: true });
+        card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+      }
+    })();
+
+    /* ---------- Futuristic Analytics Command HUD Controller ---------- */
+    (() => {
+      const hud = $('#analytics-hud');
+      if (!hud) return;
+      const beam = $('#hud-lock-beam');
+      const nodes = $$('[data-hud-idx]', hud);
+      const btns = $$('[data-hud-btn]', hud);
+      const codeEl = $('#hud-domain-code'), titleEl = $('#hud-domain-title'), descEl = $('#hud-domain-desc');
+      const stackEl = $('#hud-stack'), methodEl = $('#hud-method'), outEl = $('#hud-output');
+      const jumpEl = $('#hud-jump'), statusEl = $('#hud-status');
+
+      const DOMAINS = [
+        {
+          angle: 0,
+          code: '01 · SUPPLY CHAIN & LOGISTICS',
+          title: 'Pinpointing Why Shipments Run Late',
+          desc: 'Turns scattered carrier logs and freight rates into a clear route map—showing which hubs slow deliveries down and cost extra.',
+          stack: 'Power Query · Tableau',
+          method: 'Cost vs. On-Time Trade-Off',
+          output: 'Bottleneck Hub Map',
+          href: '#proj-1-title'
+        },
+        {
+          angle: 72,
+          code: '02 · SAAS FUNNEL & A/B TESTING',
+          title: 'Separating Real Growth From Noise',
+          desc: 'Tracks where trial users drop off and tests onboarding changes with real math—so teams only scale what actually converts.',
+          stack: 'SQL · Python · Power BI',
+          method: 'A/B Significance Testing',
+          output: 'CAC-to-LTV Clarity',
+          href: '#proj-2-title'
+        },
+        {
+          angle: 144,
+          code: '03 · JOB MARKET INTELLIGENCE',
+          title: 'Mapping What Employers Actually Hire For',
+          desc: 'Pulls, deduplicates, and organizes live analyst listings into a clean skills and pay radar—no manual spreadsheet hunting.',
+          stack: 'Python · SQLite · Power BI',
+          method: 'Automated Daily ETL',
+          output: 'In-Demand Skills Map',
+          href: '#proj-3-title'
+        },
+        {
+          angle: 216,
+          code: '04 · RETAIL RETENTION & COHORTS',
+          title: 'Spotting Who Comes Back—and Who Leaves',
+          desc: 'Groups shoppers by recency, frequency, and spend in MySQL to show when repeat buyers drop off and how to win them back.',
+          stack: 'MySQL · Power BI',
+          method: 'RFM & 12-Month Cohorts',
+          output: 'Churn Early-Warning',
+          href: '#proj-4-title'
+        },
+        {
+          angle: 288,
+          code: '05 · FINTECH CREDIT & DEFAULT RISK',
+          title: 'Flagging High-Risk Loans Before Default',
+          desc: 'Cleans messy borrower records and tests key risk drivers with SciPy—scoring applicants into clear, explainable risk tiers.',
+          stack: 'Python · Pandas · SciPy',
+          method: 'Driver Hypothesis Tests',
+          output: '3-Tier Risk Framework',
+          href: '#proj-5-title'
+        }
+      ];
+
+      let cur = 0, locked = false;
+      function syncStatus() {
+        statusEl.textContent = locked ? 'FOCUSED · RESUME' : 'LIVE SCAN';
+      }
+      function selectDomain(idx, byUser) {
+        cur = idx;
+        const d = DOMAINS[idx];
+        if (beam) beam.style.transform = 'rotate(' + d.angle + 'deg)';
+        btns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === idx)));
+        nodes.forEach((n, i) => {
+          const bg = $('.hud-node-bg', n);
+          if (!bg) return;
+          bg.setAttribute('stroke', i === idx ? '#22d3ee' : '#38bdf8');
+          bg.setAttribute('stroke-opacity', i === idx ? '1' : '0.45');
+          bg.setAttribute('fill', i === idx ? '#0c2742' : '#081120');
+        });
+        codeEl.textContent = d.code;
+        titleEl.textContent = d.title;
+        descEl.textContent = d.desc;
+        stackEl.textContent = d.stack;
+        methodEl.textContent = d.method;
+        outEl.textContent = d.output;
+        jumpEl.setAttribute('href', d.href);
+        if (byUser) { locked = true; syncStatus(); }
+      }
+
+      statusEl.addEventListener('click', () => { locked = !locked; syncStatus(); });
+      btns.forEach(b => b.addEventListener('click', () => selectDomain(parseInt(b.dataset.hudBtn, 10) || 0, true)));
+      nodes.forEach(n => {
+        const idx = parseInt(n.dataset.hudIdx, 10) || 0;
+        n.addEventListener('click', () => selectDomain(idx, true));
+        n.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectDomain(idx, true); }
+        });
+      });
+
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(es => hud.classList.toggle('in-view', es[0].isIntersecting), { threshold: 0.05 }).observe(hud);
+      } else hud.classList.add('in-view');
+
+      if (!reduceMotion()) {
+        setInterval(() => {
+          if (!locked && hud.classList.contains('in-view')) selectDomain((cur + 1) % DOMAINS.length, false);
+        }, 3800);
+      }
+      selectDomain(0, false);
+    })();
 
     /* ---------- Resume modal ---------- */
     const modal = $('#resume-modal'), bg = [$('#site-header'), $('#main-content')];
